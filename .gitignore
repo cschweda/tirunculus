@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Nuxt and Nitro
+.nuxt/
+.output/
+.nitro/
+.cache/
+.data/
+dist/
+
+# Netlify
+.netlify/
+
+# Compiled content bundles and TypeScript build info
+*.tsbuildinfo
+
+# Tests
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Generated audio (lives on object storage, never in the repository)
+tools/audio/out/
+*.mp3
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Editors and operating systems
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
