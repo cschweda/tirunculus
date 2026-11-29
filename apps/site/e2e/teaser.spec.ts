@@ -43,7 +43,11 @@ test('the voice samples page is accessible and its clips exist', async ({ page, 
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze()
   expect(results.violations).toEqual([])
-  await expect(page.getByRole('button', { name: 'Play tīrunculus, Emma' })).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: 'Play tīrunculus, Emma', exact: true }),
+  ).toBeVisible()
   expect((await request.get('/voice-spike/emma/tirunculus.mp3')).ok()).toBe(true)
-  expect((await request.get('/voice-spike/isabella/veni-vidi-vici.mp3')).ok()).toBe(true)
+  expect(
+    (await request.get('/voice-spike/lily/arma-virumque-cano-troiae-qui-primus-ab-oris.mp3')).ok(),
+  ).toBe(true)
 })

@@ -6,34 +6,52 @@ import { stress, stripMacrons, syllabify } from '@tirunculus/morph'
 
 useSeoMeta({ title: 'Voice samples · Tirunculus', robots: 'noindex, nofollow' })
 
-const items = [
-  'tīrunculus',
-  'mīlitibus',
-  'rēgēs',
-  'virtūs',
-  'cīvitās',
-  'Caesar',
-  'puella',
-  'agricola',
-  'aqua',
-  'magister',
-  'iam',
-  'maior',
-  'exercitus',
-  'pulcher',
-  'verbōrum',
-  'hostium',
-  'silva',
-  'poēta',
-  'Vēnī, vīdī, vīcī.',
-  'Hominēs, dum docent, discunt.',
-  'Omnia vincit Amor.',
+const groups = [
+  {
+    title: 'Words',
+    items: [
+      'tīrunculus',
+      'mīlitibus',
+      'rēgēs',
+      'virtūs',
+      'cīvitās',
+      'Caesar',
+      'puella',
+      'agricola',
+      'aqua',
+      'magister',
+      'iam',
+      'maior',
+      'exercitus',
+      'pulcher',
+      'verbōrum',
+      'hostium',
+      'silva',
+      'poēta',
+    ],
+  },
+  {
+    title: 'Sentences',
+    items: [
+      'Vēnī, vīdī, vīcī.',
+      'Hominēs, dum docent, discunt.',
+      'Omnia vincit Amor.',
+      'Gallia est omnis dīvīsa in partēs trēs.',
+      'Arma virumque canō, Trōiae quī prīmus ab ōrīs.',
+      'Quō usque tandem abūtēre, Catilīna, patientiā nostrā?',
+      'Ālea iacta est.',
+      'Carpe diem.',
+      'Dum spīrō, spērō.',
+      'Errāre hūmānum est.',
+    ],
+  },
 ]
 
 const modelVoices = [
   { id: 'emma', name: 'Emma' },
   { id: 'emma-slow', name: 'Emma, slower' },
   { id: 'isabella', name: 'Isabella' },
+  { id: 'lily', name: 'Lily' },
 ]
 
 const slug = (text: string) =>
@@ -160,7 +178,7 @@ function speak(text: string, voiceId: string, spoken: string, label: string) {
         <p class="label">Voice samples</p>
         <h1>Which voice says it right?</h1>
         <p class="lede">
-          Press any button to hear that word or sentence in that voice. The first three columns are
+          Press any button to hear that word or sentence in that voice. The first four columns are
           recordings made ahead of time by a free, open-source speech model that was given the exact
           classical sounds. The last two are the voices built into this device, reading spelling.
         </p>
@@ -187,7 +205,7 @@ function speak(text: string, voiceId: string, spoken: string, label: string) {
       <div class="table-card" role="region" aria-labelledby="voices-caption" tabindex="0">
         <table>
           <caption id="voices-caption">
-            Twenty-one samples · Five voices
+            Eighteen words and ten sentences · Six voices
           </caption>
           <thead>
             <tr>
@@ -200,8 +218,13 @@ function speak(text: string, voiceId: string, spoken: string, label: string) {
               <th scope="col">Device <span class="sub">Italian, respelled</span></th>
             </tr>
           </thead>
-          <tbody>
-            <tr v-for="item in items" :key="item">
+          <tbody v-for="group in groups" :key="group.title">
+            <tr>
+              <th scope="rowgroup" :colspan="modelVoices.length + 3" class="group-head">
+                {{ group.title }}
+              </th>
+            </tr>
+            <tr v-for="item in group.items" :key="item">
               <th scope="row" lang="la" class="latin">{{ item }}</th>
               <td v-for="voice in modelVoices" :key="voice.id">
                 <button
@@ -252,8 +275,10 @@ function speak(text: string, voiceId: string, spoken: string, label: string) {
         <p>
           The open-model recordings are a second pass: a breath before the word and any sound added
           after a final <i>s</i> are cut off automatically. The sound mapping has not been tuned by
-          ear yet. The device voices differ from one phone or computer to the next, and some devices
-          have no British or Italian voice at all.
+          ear yet. In the sentences each word is said in full: vowels are not run together between
+          words, and the vowel lengths have not been checked against a dictionary. The device voices
+          differ from one phone or computer to the next, and some devices have no British or Italian
+          voice at all.
         </p>
       </section>
     </main>
@@ -383,6 +408,15 @@ tbody th,
 tbody td {
   padding: 10px 16px 10px 0;
   border-top: 1px solid var(--rule);
+}
+.group-head {
+  padding: 26px 0 10px;
+  border-top: 0;
+  border-bottom: 1px solid var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 .latin {
   font-size: 20px;
