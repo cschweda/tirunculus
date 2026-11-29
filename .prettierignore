@@ -1,0 +1,14 @@
+# Reference material and documents are kept exactly as written.
+ui/
+brand/
+docs/
+README.md
+LICENSE
+
+pnpm-lock.yaml
+.nuxt/
+.output/
+dist/
+coverage/
+test-results/
+playwright-report/

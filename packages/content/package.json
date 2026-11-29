@@ -1,0 +1,13 @@
+{
+  "name": "@tirunculus/content",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Course content in YAML, with its validator and compiler.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

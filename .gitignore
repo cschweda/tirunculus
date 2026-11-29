@@ -46,3 +46,6 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 *.swp
+
+# The sharing image is copied from brand/ at build time
+apps/site/public/og-image.png
