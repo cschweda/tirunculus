@@ -74,6 +74,9 @@ const preferredBritish = [
   'Libby',
   'Sonia',
   'Female',
+  'Shelley',
+  'Flo',
+  'Sandy',
 ]
 
 function loadVoices() {
