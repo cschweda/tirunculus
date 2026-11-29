@@ -3,7 +3,7 @@
 **Domain:** tirunculus.com
 **Tagline:** Latin for the raw recruit.
 **Author:** Christopher Schweda (GitHub: cschweda)
-**Status:** Draft 3, 29 November 2026 (reconciled with the kickoff: phases, fixtures, the staging workflow, adjective models, fuller vowel-shortening rules)
+**Status:** Draft 4, 29 November 2026 (audio: click to play, a feminine British default voice, a voice setting, and sentences spoken as sentences)
 **Repository:** <https://github.com/cschweda/tirunculus>
 **Companion:** `docs/KICKOFF.md` (the Claude Code kickoff prompt)
 
@@ -27,14 +27,14 @@ It is for two kinds of people:
 3. Declension tables in one fixed arrangement, always: cases down the first column in the order **Nominative, Genitive, Dative, Accusative, Ablative**, one column per word, singular above plural.
 4. Real Latin early. Every chapter ends with sentences from ancient authors that use only what has been taught.
 5. Every item of content traceable to a public-domain source or to original writing.
-6. Every Latin word can be heard. Right-click any word and choose **Play this** for a clear recording in classical pronunciation, spoken in a British voice.
+6. Every Latin word can be heard. Click any word, or right-click it and choose **Play this**, for a clear recording in classical pronunciation. The default voice is a clear, feminine British one, and Settings offers others. Select a whole sentence and it is spoken as a sentence. Getting the sound of classical Latin right is a first-rank goal of the project, on a level with getting the forms right.
 7. Every chapter ends with a proficiency test. Passing it marks the chapter complete with a green check on the course map.
 8. Needs no account and meets WCAG 2.2 AA. Everything except audio works offline.
 
 ### Non-goals (version 1)
 
 - No accounts, no server, no database.
-- No sentence-level audio and no human recordings. Version 1 plays single words, synthesized ahead of time (section 9).
+- No human recordings. Version 1 plays words and sentences synthesized ahead of time (section 9).
 - No free-form translation grading by AI. Translation is self-graded against a model answer.
 - No medieval or church Latin. Classical vocabulary and classical pronunciation only.
 - No mobile apps. The site is responsive and installable as a PWA later.
@@ -555,6 +555,7 @@ interface Settings {
   strictMacrons: boolean;
   theme: 'dark' | 'light' | 'system';
   dailyGoal: number;
+  voice: string;           // id of the chosen voice; the default is the feminine British voice
   showRanks: boolean;
 }
 ```
@@ -684,7 +685,10 @@ compare(given: string, expected: string, opts): 'exact' | 'macron' | 'wrong'
 
 Any Latin word on any page can be played: a headword, a cell in a table, a word in a sentence, an answer in a drill.
 
+- **Click** a word to hear it.
 - **Right-click** a word to open a small menu: **Play this**, Show parse, Look up.
+- **Select a sentence**, or any run of words, and the same menu offers **Play selection**. A sentence from the course is played as one recording, spoken as a sentence. Any other selection is played word by word.
+- **Settings** (in the top navigation) chooses the voice. The default is a clear, feminine British voice.
 - **Touch:** long-press opens the same menu.
 - **Keyboard:** the menu key or Shift+F10 on a focused word opens it. Vocabulary rows and table cells also carry a visible play button, so nobody has to find the menu to hear a word.
 - Holding Shift while right-clicking gives the browser's own menu.
@@ -787,10 +791,17 @@ Requirements:
 
 The provider is called only from `tools/audio` on a developer machine or in CI. No key ever reaches the browser.
 
-### 9.8 Later
+### 9.8 Sentences
+
+Word clips played in a row do not sound like a sentence: there is no phrasing and no elision. So every sentence in the course is synthesized as one clip, at build time, by sending the whole sentence in one request with each word inside its own phoneme tag. The clip is named by a hash of the sentence's transcription, the voice, and the mapping version, as word clips are.
+
+- A selection that matches a course sentence plays that sentence's clip.
+- Any other selection plays its words one after another, with a short gap. This is a fallback and sounds like one.
+- Elision between words is not attempted in version 1. It is noted on the About page.
+
+### 9.9 Later
 
 - **Human recordings.** A British classicist records the 1,000 headwords. A recorded clip replaces the synthesized one under the same name.
-- **Sentences.** Whole-sentence audio needs phrasing and elision, which word clips played in a row cannot give. It is its own project.
 - **A second voice,** for example an Italian-accented one for learners who prefer rolled *r* and pure vowels.
 
 ---
@@ -810,7 +821,7 @@ The provider is called only from `tools/audio` on a developer machine or in CI. 
 | `/lexicon` | All words, filterable by chapter, part of speech, and class |
 | `/grammar` | Reference grammar, modernized from Bennett, by section number |
 | `/about` | Method, sources, provenance, the independence statement |
-| `/settings` | Macron strictness, theme, daily goal, export and import, reset progress |
+| `/settings` | Voice, macron strictness, theme, daily goal, export and import, reset progress. Linked from the top navigation. |
 
 ### 10.2 Visual design
 
@@ -863,7 +874,7 @@ The mockups in `ui/` are the visual reference. Dark by default, with a light the
 | **0. Scaffold** | Workspace, CI, lint, tests, a teaser page with the og:image | Install, tests, and build pass from a clean clone; the teaser passes axe; Netlify deploys the `staging` branch. The teaser goes live at tirunculus.com when Chris approves the merge to `main`. |
 | **1. Nouns** | `morph`: nouns, adjectives; syllables, stress, IPA | All noun and adjective fixtures pass |
 | **2. Verbs** | `morph`: verbs, participles, irregulars; pronouns as stored paradigms; `analyze` | All verb and pronoun fixtures and the round-trip test pass |
-| **2a. Audio spike** | 60 test words through two or three British voices; the sound mapping tuned by ear | Chris has listened to every test word and approved a voice and a mapping |
+| **2a. Audio spike** | 60 test words and a few sentences through two or three British voices, feminine first; the sound mapping tuned by ear | Chris has listened to every test word and approved a default voice and a mapping |
 | **2b. Audio pipeline** | `tools/audio`; clips on object storage; provider terms confirmed | Every form in Part I plays |
 | **3. Content pipeline** | Schemas, validator, compiler; the registry of feature ids and the mapping from slots to them; Part I content (chapters 1–5) | The build enforces the chapter rule and the source rule |
 | **4. Vertical slice** | Chapter page, all five drills, the chapter test, completion with green checks and manual marking, scheduler, tables browser, `<LatinWord>` with the play menu | Part I is fully usable start to finish |
@@ -905,7 +916,7 @@ Every production deploy on Netlify costs credits. Branch deploys and Deploy Prev
 4. **Frequency source.** Confirm Lodge, or commit to the corpus-count fallback.
 5. **Reference grammar scope.** A full modernized Bennett, or only the sections chapters link to?
 6. **Light theme at launch,** or dark only?
-7. **Speech provider and voice.** Chosen by ear in the audio spike. Male or female voice, or both?
+7. **Speech provider and voice.** The default voice is feminine and British (decided 29 November 2026). The provider, the exact voice, and which other voices Settings offers are chosen by ear in the audio spike.
 8. **Long *ē* and *ō*.** Which British vowels stand in for them (9.4)? Decide in the spike.
 9. **Pass mark and length.** 16 of 20 is a proposal. Stricter for musters?
 10. **Where the clips live.** Object storage on the existing DigitalOcean account, or another CDN.
