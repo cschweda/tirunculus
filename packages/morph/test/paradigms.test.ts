@@ -48,7 +48,7 @@ describe('the paradigm as a whole', () => {
   })
 
   it('leaves out the slots a word lacks', () => {
-    const vis: Inflectable = { pos: 'noun', parts: ['vīs', 'vīs'], cls: 'n3i', lacks: ['gen.sg'] }
+    const vis: Inflectable = { pos: 'noun', parts: ['vīs', 'vis'], cls: 'n3i', lacks: ['gen.sg'] }
     expect(form(vis, 'gen.sg')).toEqual([])
     expect('gen.sg' in generate(vis)).toBe(false)
   })

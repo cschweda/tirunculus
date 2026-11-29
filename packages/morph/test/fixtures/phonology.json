@@ -122,7 +122,7 @@
   },
   { "word": "Caesar", "syllables": ["Cae", "sar"], "stress": 0, "ipa": "ˈkae̯sar" },
   { "word": "thēsaurus", "syllables": ["thē", "sau", "rus"], "stress": 1, "ipa": "tʰeːˈsau̯rʊs" },
-  { "word": "cui", "syllables": ["cui"], "stress": 0, "ipa": "ˈkui̯", "bennett": "§3.2" },
+  { "word": "cui", "syllables": ["cui"], "stress": 0, "ipa": "ˈkʊi̯", "bennett": "§3.2" },
   { "word": "seu", "syllables": ["seu"], "stress": 0, "ipa": "ˈsɛu̯" },
   { "word": "deus", "syllables": ["de", "us"], "stress": 0, "ipa": "ˈdɛʊs" },
   { "word": "poēta", "syllables": ["po", "ē", "ta"], "stress": 1, "ipa": "pɔˈeːta" },

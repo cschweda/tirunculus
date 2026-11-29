@@ -10,7 +10,7 @@ Site: [tirunculus.com](https://tirunculus.com) (not yet live)
 
 ## Status
 
-Phase 0 is done: the workspace, the checks, and a one-page teaser. The next step is Phase 1, the morphology engine for nouns and adjectives, described in `docs/KICKOFF.md`.
+Phases 0 and 1 are done: the workspace, the checks, a one-page teaser, and the morphology engine for nouns and adjectives ([`packages/morph`](packages/morph/README.md)). The next step is Phase 2, verbs.
 
 ## What it will be
 

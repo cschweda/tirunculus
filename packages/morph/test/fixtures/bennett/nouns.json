@@ -882,7 +882,7 @@
     },
     "lexeme": {
       "pos": "noun",
-      "parts": ["vīs", "vīs"],
+      "parts": ["vīs", "vis"],
       "cls": "n3i",
       "gender": "f",
       "lacks": ["gen.sg", "dat.sg"],
