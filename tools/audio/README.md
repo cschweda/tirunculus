@@ -8,6 +8,14 @@ pnpm audio        # from the repository root
 
 It needs `ffmpeg` on the path. The first run downloads the speech model (about 330 MB) into a local cache. It costs nothing to run: the model is open source and runs on your own machine.
 
+## Publishing
+
+```bash
+pnpm audio:publish    # copy the recordings to audio.tirunculus.com
+```
+
+The recordings are served from a web server we already run, at `audio.tirunculus.com`, as plain files. The script copies only what is new, then checks that every voice can be fetched. It needs SSH access to that server. The site reads its recordings from wherever `NUXT_PUBLIC_AUDIO_BASE` points when it is built; without it, from its own `public/audio` folder.
+
 ## How it works
 
 1. `@tirunculus/content` lists every text the site can play.

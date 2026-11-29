@@ -31,6 +31,11 @@ export default defineNuxtConfig({
   // dist instead, so the publish directory in netlify.toml would not exist.
   nitro: { preset: 'static' },
 
+  // Where the recordings are served from. In the repository they sit in
+  // public/audio. Set NUXT_PUBLIC_AUDIO_BASE at build time to serve them from
+  // somewhere else, such as https://audio.tirunculus.com.
+  runtimeConfig: { public: { audioBase: '/audio' } },
+
   // The workspace packages ship TypeScript source.
   build: { transpile: ['@tirunculus/morph', '@tirunculus/audio', '@tirunculus/content'] },
 
