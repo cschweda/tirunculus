@@ -792,14 +792,16 @@ What the model had to offer, and does:
 2. It has clear British feminine voices.
 3. Its licence allows the generated audio to be stored and served publicly.
 
-The voices, chosen by ear on 29 November 2026:
+The voices are all voices of this one model. Isabella was chosen as the default by ear on 29 November 2026.
 
-| Voice | Use |
+| Group | Voices |
 |---|---|
-| Isabella | The default |
-| Isabella, a little slower | The same voice at 0.92 of its pace |
-| Emma | An alternative |
-| Lily | An alternative |
+| British, feminine | Isabella (the default), Isabella a little slower (0.92 of her pace), Emma, Lily, Alice |
+| British, masculine | George, Daniel, Lewis, Fable |
+| American, feminine | Heart, Bella |
+| American, masculine | Michael, Adam |
+
+The Voices page (`/voices`) lets a learner pick a voice and hear eighteen words and eighteen sentences in it before settling. Settings has the same chooser. American voices are given the same sounds, with an open vowel in place of the British short *o*.
 
 A speech model is not a phone player. Left to itself it breathes in before a word, and some voices add a sound after a final *s*. `tools/audio` cuts both off, and its README records how. Each time the mapping or the cutting changes, `MAPPING_VERSION` rises and every clip is renamed.
 
@@ -835,6 +837,7 @@ Word clips played in a row do not sound like a sentence: there is no phrasing an
 | `/lexicon` | All words, filterable by chapter, part of speech, and class |
 | `/grammar` | Reference grammar, modernized from Bennett, by section number |
 | `/about` | Method, sources, provenance, the independence statement |
+| `/voices` | Choose a voice and try it on sample words and sentences. Linked from the top navigation. |
 | `/settings` | Voice, macron strictness, theme, daily goal, export and import, reset progress. Linked from the top navigation. |
 
 ### 10.2 Visual design

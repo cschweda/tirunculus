@@ -40,6 +40,52 @@ export const TEASER_SENTENCES: TeaserSentence[] = [
 /** Played on the settings page to try a voice. */
 export const VOICE_SAMPLE = 'Vēnī, vīdī, vīcī.'
 
+/**
+ * The words and sentences of the Voices page, where a voice is tried before it
+ * is chosen. The vowel lengths have not yet been checked against a dictionary.
+ */
+export const VOICE_TRIAL_WORDS = [
+  'tīrunculus',
+  'mīlitibus',
+  'rēgēs',
+  'virtūs',
+  'cīvitās',
+  'Caesar',
+  'puella',
+  'agricola',
+  'aqua',
+  'magister',
+  'iam',
+  'maior',
+  'exercitus',
+  'pulcher',
+  'verbōrum',
+  'hostium',
+  'silva',
+  'poēta',
+]
+
+export const VOICE_TRIAL_SENTENCES = [
+  'Vēnī, vīdī, vīcī.',
+  'Hominēs, dum docent, discunt.',
+  'Omnia vincit Amor.',
+  'Gallia est omnis dīvīsa in partēs trēs.',
+  'Arma virumque canō, Trōiae quī prīmus ab ōrīs.',
+  'Quō usque tandem abūtēre, Catilīna, patientiā nostrā?',
+  'Ālea iacta est.',
+  'Carpe diem.',
+  'Dum spīrō, spērō.',
+  'Errāre hūmānum est.',
+  'Sī vīs pācem, parā bellum.',
+  'Amīcus certus in rē incertā cernitur.',
+  'Dulce et decōrum est prō patriā morī.',
+  'Nōn scholae sed vītae discimus.',
+  'Audentēs fortūna iuvat.',
+  'Mēns sāna in corpore sānō.',
+  'Ars longa, vīta brevis.',
+  'Vīvere est cōgitāre.',
+]
+
 /** Other single words the pages show. */
 const LOOSE_WORDS = ['tīrō']
 
@@ -48,11 +94,15 @@ const LOOSE_WORDS = ['tīrō']
  * and each word of each sentence (a partial selection is played word by word).
  */
 export function audioTexts(): string[] {
-  const texts = new Set<string>(LOOSE_WORDS)
+  const texts = new Set<string>([...LOOSE_WORDS, ...VOICE_TRIAL_WORDS])
   for (const noun of TEASER_NOUNS)
     for (const forms of Object.values(generate(noun.lexeme)))
       for (const form of forms) texts.add(form)
-  for (const sentence of [...TEASER_SENTENCES.map((s) => s.latin), VOICE_SAMPLE]) {
+  for (const sentence of [
+    ...TEASER_SENTENCES.map((s) => s.latin),
+    VOICE_SAMPLE,
+    ...VOICE_TRIAL_SENTENCES,
+  ]) {
     texts.add(sentence)
     for (const word of sentence.match(/\p{L}+/gu) ?? []) texts.add(word)
   }

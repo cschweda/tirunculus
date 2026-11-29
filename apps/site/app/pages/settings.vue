@@ -1,10 +1,7 @@
 <script setup lang="ts">
-import { VOICES } from '@tirunculus/audio'
 import { VOICE_SAMPLE } from '@tirunculus/content'
 
 useSeoMeta({ title: 'Settings · Tirunculus' })
-
-const { voiceId, setVoice, play } = useLatinAudio()
 </script>
 
 <template>
@@ -31,32 +28,13 @@ const { voiceId, setVoice, play } = useLatinAudio()
           it. The voices are British, so <i>r</i> is not trilled.
         </p>
 
-        <fieldset class="voices">
-          <legend class="label">Choose a voice</legend>
-          <div v-for="voice in VOICES" :key="voice.id" class="voice">
-            <label>
-              <input
-                type="radio"
-                name="voice"
-                :value="voice.id"
-                :checked="voiceId === voice.id"
-                @change="setVoice(voice.id)"
-              />
-              <span class="voice-name">{{ voice.name }}</span>
-              <span class="voice-note">{{ voice.description }}</span>
-            </label>
-            <button
-              type="button"
-              class="sample"
-              :aria-label="`Hear a sample of ${voice.name}`"
-              @click="play(VOICE_SAMPLE, voice.id)"
-            >
-              Hear a sample
-            </button>
-          </div>
-        </fieldset>
+        <div class="voices"><VoicePicker /></div>
 
         <p class="sample-line">The sample is <LatinText :text="VOICE_SAMPLE" /></p>
+        <p class="more">
+          To hear more of each voice, with eighteen words and eighteen sentences, go to
+          <NuxtLink to="/voices" class="text-link">Voices</NuxtLink>.
+        </p>
       </section>
     </main>
   </div>
@@ -124,70 +102,19 @@ h2 {
 }
 
 .voices {
-  max-width: 720px;
   margin: 36px 0 0;
-  padding: 0;
-  border: 0;
 }
 
-.voices legend {
-  padding: 0 0 12px;
-}
-
-.voice {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-  padding: 14px 0;
-  border-top: 1px solid var(--rule);
-}
-
-.voice:last-child {
-  border-bottom: 1px solid var(--rule);
-}
-
-.voice label {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 2px 14px;
-  align-items: center;
-  min-height: 44px;
-  cursor: pointer;
-}
-
-.voice input {
-  grid-row: span 2;
-  width: 20px;
-  height: 20px;
-  accent-color: var(--accent);
-}
-
-.voice-name {
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.voice-note {
-  grid-column: 2;
-  font-size: 14px;
+.more {
+  margin: 16px 0 0;
+  font-size: 16px;
   color: var(--muted);
 }
 
-.sample {
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid var(--control);
-  background: transparent;
+.text-link {
   color: var(--text);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.sample:hover {
-  border-color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .sample-line {

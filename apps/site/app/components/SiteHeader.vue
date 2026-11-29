@@ -1,6 +1,9 @@
 <script setup lang="ts">
 const route = useRoute()
-const links = [{ to: '/settings', label: 'Settings' }]
+const links = [
+  { to: '/voices', label: 'Voices' },
+  { to: '/settings', label: 'Settings' },
+]
 </script>
 
 <template>

@@ -125,7 +125,7 @@ rmSync(outRoot, { recursive: true, force: true })
 
 for (const voice of VOICES) {
   for (const [sounds, text] of bySound) {
-    const phones = toModelPhones(sounds)
+    const phones = toModelPhones(sounds, voice.accent)
     const { input_ids } = tts.tokenizer(phones, { truncation: true })
     if (input_ids.dims.at(-1) !== [...phones].length + 2)
       throw new Error(`The model does not know every sound in "${text}" (${phones})`)

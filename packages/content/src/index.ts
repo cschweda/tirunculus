@@ -15,6 +15,8 @@ export {
   TEASER_NOUNS,
   TEASER_SENTENCES,
   VOICE_SAMPLE,
+  VOICE_TRIAL_SENTENCES,
+  VOICE_TRIAL_WORDS,
   audioTexts,
   type TeaserNoun,
   type TeaserSentence,

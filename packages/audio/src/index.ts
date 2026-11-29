@@ -4,42 +4,63 @@
 
 import { ipa } from '@tirunculus/morph'
 
+export type Accent = 'british' | 'american'
+
 export interface Voice {
   /** Used in settings and in clip paths. */
   id: string
   name: string
-  description: string
+  accent: Accent
+  kind: 'feminine' | 'masculine'
+  /** A few words on the voice, where there is something to say. */
+  note?: string
   /** The voice of the speech model that makes the clips. */
   model: string
   /** 1 is the voice's own pace. */
   speed: number
 }
 
-/** The first voice is the default. */
+const voice = (
+  id: string,
+  name: string,
+  accent: Accent,
+  kind: Voice['kind'],
+  model: string,
+  extra: Partial<Voice> = {},
+): Voice => ({ id, name, accent, kind, model, speed: 1, ...extra })
+
+/** The first voice is the default. All are voices of the same open-source model. */
 export const VOICES: readonly Voice[] = [
-  {
-    id: 'isabella',
-    name: 'Isabella',
-    description: 'British, feminine. The default.',
-    model: 'bf_isabella',
-    speed: 1,
-  },
-  {
-    id: 'isabella-slow',
-    name: 'Isabella, a little slower',
-    description: 'The same voice, very slightly slowed.',
-    model: 'bf_isabella',
+  voice('isabella', 'Isabella', 'british', 'feminine', 'bf_isabella', { note: 'The default.' }),
+  voice('isabella-slow', 'Isabella, a little slower', 'british', 'feminine', 'bf_isabella', {
+    note: 'The same voice, very slightly slowed.',
     speed: 0.92,
-  },
-  { id: 'emma', name: 'Emma', description: 'British, feminine.', model: 'bf_emma', speed: 1 },
-  {
-    id: 'lily',
-    name: 'Lily',
-    description: 'British, feminine. Precise.',
-    model: 'bf_lily',
-    speed: 1,
-  },
+  }),
+  voice('emma', 'Emma', 'british', 'feminine', 'bf_emma'),
+  voice('lily', 'Lily', 'british', 'feminine', 'bf_lily', { note: 'Precise.' }),
+  voice('alice', 'Alice', 'british', 'feminine', 'bf_alice'),
+  voice('george', 'George', 'british', 'masculine', 'bm_george'),
+  voice('daniel', 'Daniel', 'british', 'masculine', 'bm_daniel'),
+  voice('lewis', 'Lewis', 'british', 'masculine', 'bm_lewis'),
+  voice('fable', 'Fable', 'british', 'masculine', 'bm_fable'),
+  voice('heart', 'Heart', 'american', 'feminine', 'af_heart'),
+  voice('bella', 'Bella', 'american', 'feminine', 'af_bella'),
+  voice('michael', 'Michael', 'american', 'masculine', 'am_michael'),
+  voice('adam', 'Adam', 'american', 'masculine', 'am_adam'),
 ]
+
+/** The voices in the order a chooser shows them. */
+export const VOICE_GROUPS = (
+  [
+    ['British, feminine', 'british', 'feminine'],
+    ['British, masculine', 'british', 'masculine'],
+    ['American, feminine', 'american', 'feminine'],
+    ['American, masculine', 'american', 'masculine'],
+  ] as const
+).map(([title, accent, kind]) => ({
+  title,
+  voices: VOICES.filter((v) => v.accent === accent && v.kind === kind),
+}))
 
 export const DEFAULT_VOICE = VOICES[0]!.id
 
@@ -79,11 +100,17 @@ export function transcribe(text: string): string {
 }
 
 /**
- * Latin sounds mapped onto the nearest phones of the British voices
+ * Latin sounds mapped onto the nearest phones of the model's voices
  * (docs/DESIGN.md section 9.4). The model wants the stress mark directly
- * before the vowel, not before the syllable.
+ * before the vowel, not before the syllable. American voices have no short
+ * rounded o (British "pot"), so they get the nearest open vowel.
  */
-export function toModelPhones(transcription: string): string {
+export function toModelPhones(transcription: string, accent: Accent = 'british'): string {
+  const british = toBritishPhones(transcription)
+  return accent === 'american' ? british.replace(/ɒ/g, 'ɑ') : british
+}
+
+function toBritishPhones(transcription: string): string {
   return transcription
     .replace(/ae̯/g, 'I')
     .replace(/au̯/g, 'W')

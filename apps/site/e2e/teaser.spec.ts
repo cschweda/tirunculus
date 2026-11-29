@@ -37,13 +37,14 @@ test('the sharing image is wired up', async ({ page, request }) => {
   expect((await request.get('/og-image.png')).ok()).toBe(true)
 })
 
-test('the settings page has no WCAG 2.2 AA violations', async ({ page }) => {
-  await page.goto('/settings')
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze()
-  expect(results.violations).toEqual([])
-})
+for (const path of ['/settings', '/voices'])
+  test(`${path} has no WCAG 2.2 AA violations`, async ({ page }) => {
+    await page.goto(path)
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze()
+    expect(results.violations).toEqual([])
+  })
 
 test('clicking a Latin word plays its recording in the default voice', async ({ page }) => {
   await page.goto('/')
@@ -83,7 +84,7 @@ test('the round button plays a whole sentence as one recording', async ({ page }
 
 test('the voice chosen in Settings is remembered and used', async ({ page }) => {
   await page.goto('/settings')
-  await expect(page.getByRole('radio', { name: /^Isabella British/ })).toBeChecked()
+  await expect(page.getByRole('radio', { name: 'Isabella The default.' })).toBeChecked()
   await page.getByRole('radio', { name: /^Lily/ }).check()
 
   await page.goto('/')
@@ -93,4 +94,15 @@ test('the voice chosen in Settings is remembered and used', async ({ page }) => 
 
   await page.goto('/settings')
   await expect(page.getByRole('radio', { name: /^Lily/ })).toBeChecked()
+})
+
+test('the Voices page plays its samples in the voice picked there', async ({ page }) => {
+  await page.goto('/voices')
+  await page.getByRole('radio', { name: 'George' }).check()
+  await expect(page.getByRole('status')).toContainText('George')
+  const clip = page.waitForResponse((r) => r.url().endsWith('.mp3'))
+  await page.getByRole('button', { name: 'Play the sentence: Carpe diem.' }).click()
+  const response = await clip
+  expect(response.url()).toContain('/audio/george/')
+  expect(response.ok()).toBe(true)
 })

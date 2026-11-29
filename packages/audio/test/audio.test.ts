@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   DEFAULT_VOICE,
   VOICES,
+  VOICE_GROUPS,
   clipPath,
   isVoiceId,
   toModelPhones,
@@ -12,6 +13,10 @@ import {
 describe('voices', () => {
   it('defaults to Isabella', () => {
     expect(DEFAULT_VOICE).toBe('isabella')
+  })
+  it('puts every voice in exactly one group, with distinct ids', () => {
+    expect(VOICE_GROUPS.flatMap((g) => g.voices)).toHaveLength(VOICES.length)
+    expect(new Set(VOICES.map((v) => v.id)).size).toBe(VOICES.length)
   })
   it('knows its own voices and no others', () => {
     expect(VOICES.every((v) => isVoiceId(v.id))).toBe(true)
@@ -54,6 +59,10 @@ describe('toModelPhones', () => {
     expect(toModelPhones('ˈreːɡeːs')).toBe('ɹˈɛːɡɛːs')
     expect(toModelPhones('ˈkae̯sar')).toBe('kˈIsaɹ')
     expect(toModelPhones('ˈakʷa')).toBe('ˈakwa')
+  })
+  it('gives American voices an open vowel for short o', () => {
+    expect(toModelPhones('ˈhɔmɪneːs')).toBe('hˈɒmɪnɛːs')
+    expect(toModelPhones('ˈhɔmɪneːs', 'american')).toBe('hˈɑmɪnɛːs')
   })
 })
 
