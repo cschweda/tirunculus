@@ -32,7 +32,7 @@ export default defineNuxtConfig({
   nitro: { preset: 'static' },
 
   // The workspace packages ship TypeScript source.
-  build: { transpile: ['@tirunculus/morph'] },
+  build: { transpile: ['@tirunculus/morph', '@tirunculus/audio', '@tirunculus/content'] },
 
   typescript: { strict: true },
 })

@@ -1,43 +1,14 @@
 <script setup lang="ts">
-import { CASE_ORDER, NUMBER_ORDER, type Case, type GrammaticalNumber } from '@tirunculus/morph'
+import {
+  CASE_ORDER,
+  NUMBER_ORDER,
+  form,
+  type Case,
+  type GrammaticalNumber,
+} from '@tirunculus/morph'
+import { TEASER_NOUNS, TEASER_SENTENCES, type TeaserNoun } from '@tirunculus/content'
 
-// Phase 0: the forms are written out by hand. From Phase 1 the morphology
-// engine generates them. Each cell is the ending only; the stem is shared.
-type Endings = Record<Case, string>
-
-interface Word {
-  entry: string
-  gender: string
-  gloss: string
-  stem: string
-  forms: Record<GrammaticalNumber, Endings>
-  vocativeSingular: string
-}
-
-const words: Word[] = [
-  {
-    entry: 'tīrunculus, tīrunculī,',
-    gender: 'm.',
-    gloss: 'recruit',
-    stem: 'tīruncul',
-    forms: {
-      sg: { nom: 'us', gen: 'ī', dat: 'ō', acc: 'um', abl: 'ō' },
-      pl: { nom: 'ī', gen: 'ōrum', dat: 'īs', acc: 'ōs', abl: 'īs' },
-    },
-    vocativeSingular: 'e',
-  },
-  {
-    entry: 'verbum, verbī,',
-    gender: 'n.',
-    gloss: 'word',
-    stem: 'verb',
-    forms: {
-      sg: { nom: 'um', gen: 'ī', dat: 'ō', acc: 'um', abl: 'ō' },
-      pl: { nom: 'a', gen: 'ōrum', dat: 'īs', acc: 'a', abl: 'īs' },
-    },
-    vocativeSingular: 'um',
-  },
-]
+const words = TEASER_NOUNS
 
 const caseLabel: Record<Case, string> = {
   nom: 'Nom.',
@@ -48,16 +19,17 @@ const caseLabel: Record<Case, string> = {
 }
 
 const numberLabel: Record<GrammaticalNumber, string> = { sg: 'Singular', pl: 'Plural' }
+
+/** One cell of the table, from the engine: the whole form, and its ending apart from the stem. */
+function cell(word: TeaserNoun, slot: string) {
+  const whole = form(word.lexeme, slot)[0] ?? ''
+  return { whole, ending: whole.startsWith(word.stem) ? whole.slice(word.stem.length) : whole }
+}
 </script>
 
 <template>
   <div class="page">
-    <header class="masthead">
-      <NuxtLink to="/" class="wordmark" aria-label="Tirunculus, home"
-        >tiruncul<span class="accent">us</span></NuxtLink
-      >
-      <span class="label">In preparation</span>
-    </header>
+    <SiteHeader />
 
     <main>
       <section class="hero">
@@ -70,10 +42,14 @@ const numberLabel: Record<GrammaticalNumber, string> = { sg: 'Singular', pl: 'Pl
       </section>
 
       <section class="entry" aria-label="The name">
-        <p class="entry-lemma"><span lang="la">tīrunculus, -ī,</span> <i>m.</i></p>
+        <p class="entry-lemma">
+          <span lang="la"><LatinWord word="tīrunculus" />, -ī,</span> <i>m.</i>
+        </p>
         <div>
           <p class="entry-gloss">A raw recruit; a beginner.</p>
-          <p class="entry-origin">Diminutive of <i lang="la">tīrō</i>, a new soldier.</p>
+          <p class="entry-origin">
+            Diminutive of <i><LatinWord word="tīrō" /></i>, a new soldier.
+          </p>
         </div>
       </section>
 
@@ -101,7 +77,10 @@ const numberLabel: Record<GrammaticalNumber, string> = { sg: 'Singular', pl: 'Pl
               <tr>
                 <td class="corner" />
                 <th v-for="word in words" :key="word.stem" scope="col" class="word-head">
-                  <span lang="la" class="word-entry">{{ word.entry }}</span>
+                  <span lang="la" class="word-entry"
+                    ><LatinWord :word="word.lexeme.parts[0]!" />,
+                    <LatinWord :word="word.lexeme.parts[1]!" />,</span
+                  >
                   <span class="word-gloss"
                     ><i>{{ word.gender }}</i> {{ word.gloss }}</span
                   >
@@ -118,16 +97,21 @@ const numberLabel: Record<GrammaticalNumber, string> = { sg: 'Singular', pl: 'Pl
                   {{ numberLabel[number] }}
                 </th>
               </tr>
-              <tr v-for="kase in CASE_ORDER" :key="kase" class="form-row">
-                <th scope="row" class="row-label">{{ caseLabel[kase] }}</th>
+              <tr
+                v-for="kase in [...CASE_ORDER, ...(number === 'sg' ? ['voc'] : [])]"
+                :key="kase"
+                class="form-row"
+              >
+                <th scope="row" class="row-label">
+                  {{ kase === 'voc' ? 'Voc.' : caseLabel[kase as Case] }}
+                </th>
                 <td v-for="word in words" :key="word.stem" lang="la">
-                  {{ word.stem }}<span class="accent">{{ word.forms[number][kase] }}</span>
-                </td>
-              </tr>
-              <tr v-if="number === 'sg'" class="form-row">
-                <th scope="row" class="row-label">Voc.</th>
-                <td v-for="word in words" :key="word.stem" lang="la">
-                  {{ word.stem }}<span class="accent">{{ word.vocativeSingular }}</span>
+                  <LatinWord :word="cell(word, `${kase}.${number}`).whole"
+                    >{{ word.stem
+                    }}<span class="accent">{{
+                      cell(word, `${kase}.${number}`).ending
+                    }}</span></LatinWord
+                  >
                 </td>
               </tr>
             </tbody>
@@ -135,6 +119,30 @@ const numberLabel: Record<GrammaticalNumber, string> = { sg: 'Singular', pl: 'Pl
           <p class="footnote">
             Vocative plural as nominative. The stem is plain; the ending is highlighted.
           </p>
+        </div>
+      </section>
+
+      <section class="hear" aria-labelledby="hear-heading">
+        <div class="section-head">
+          <span class="label">02</span>
+          <h2 id="hear-heading">Every word can be heard</h2>
+        </div>
+
+        <div class="split">
+          <h3>Hear how it sounded.</h3>
+          <p>
+            Click any Latin word on this page to hear it in classical pronunciation. Right-click a
+            word for the menu, or select a run of words and play the selection. The round button
+            plays a whole sentence. Choose the voice in
+            <NuxtLink to="/settings" class="text-link">Settings</NuxtLink>.
+          </p>
+        </div>
+
+        <div class="cards">
+          <div v-for="sentence in TEASER_SENTENCES" :key="sentence.latin" class="card">
+            <p class="card-latin"><LatinText :text="sentence.latin" /></p>
+            <p class="label card-cite">{{ sentence.cite }}</p>
+          </div>
         </div>
       </section>
     </main>
@@ -170,26 +178,6 @@ const numberLabel: Record<GrammaticalNumber, string> = { sg: 'Singular', pl: 'Pl
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
-}
-
-.masthead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 32px;
-  min-height: 44px;
-  padding: 28px 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.wordmark {
-  font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: var(--text);
-  text-decoration: none;
 }
 
 .hero {
@@ -440,5 +428,40 @@ tbody .form-row:last-child td {
   .word-head {
     padding-right: 10px;
   }
+}
+.hear {
+  padding-top: 72px;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 36px;
+}
+
+.card {
+  flex: 1 1 420px;
+  min-width: 0;
+  padding: 32px;
+  background: var(--surface);
+}
+
+.card-latin {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.card-cite {
+  margin: 14px 0 0;
+}
+.text-link {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 </style>

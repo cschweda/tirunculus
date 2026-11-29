@@ -1,0 +1,17 @@
+{
+  "name": "@tirunculus/audio",
+  "version": "0.0.0",
+  "private": true,
+  "description": "What the site and the clip generator must agree on: voices, the sound mapping, and clip names.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tirunculus/morph": "workspace:*"
+  }
+}

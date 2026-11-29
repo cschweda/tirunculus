@@ -18,7 +18,7 @@ Phases 0 and 1 are done: the workspace, the checks, a one-page teaser, and the m
 - **Drills generated from data.** Any word in the lexicon can be declined, conjugated, parsed, and quizzed by a morphology engine written from scratch.
 - **One table layout, always.** Cases down the first column (Nominative, Genitive, Dative, Accusative, Ablative), one column per word, singular above plural, endings highlighted.
 - **Real Latin early.** Every chapter ends with sentences from ancient authors that use only what has been taught.
-- **Every word can be heard**, in restored classical pronunciation.
+- **Every word can be heard**, in restored classical pronunciation. Click a word, or select a sentence. Four British voices; no speech service is used.
 - **No account.** Progress stays in the browser. WCAG 2.2 AA throughout.
 
 ## Documents
@@ -38,7 +38,8 @@ Phases 0 and 1 are done: the workspace, the checks, a one-page teaser, and the m
 packages/morph      Pure TypeScript morphology engine. Zero runtime dependencies.
 packages/content    YAML content, validator, compiler to JSON.
 apps/site           The Nuxt 4 site, statically generated.
-tools/audio         Build-time audio pipeline (a later phase; not yet present).
+packages/audio      Voices, the sound mapping, and clip names, shared by the site and the generator.
+tools/audio         Makes the recordings with an open-source speech model. Installed on its own.
 ```
 
 Stack: Nuxt 4, Nuxt UI v4, TypeScript (strict), pnpm workspaces, Vitest, Playwright with axe, Node 24, Netlify.
@@ -62,6 +63,12 @@ pnpm format:check     # Prettier (pnpm format rewrites files)
 pnpm typecheck        # TypeScript, in every package and the site
 pnpm test             # unit tests (Vitest)
 pnpm test:e2e         # end-to-end and axe accessibility tests (Playwright)
+```
+
+Recordings, when the Latin on the site changes:
+
+```bash
+pnpm audio            # regenerate every clip in every voice (needs ffmpeg; see tools/audio/README.md)
 ```
 
 `pnpm test:e2e` runs against the generated site, so run `pnpm build` first. The first time, install its browser with `pnpm --filter @tirunculus/site exec playwright install chromium`.
