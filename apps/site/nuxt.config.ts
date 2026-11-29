@@ -26,6 +26,11 @@ export default defineNuxtConfig({
     },
   },
 
+  // Always write the generated site to .output/public. Without this, Nitro
+  // detects Netlify and switches to its netlify-static preset, which writes to
+  // dist instead, so the publish directory in netlify.toml would not exist.
+  nitro: { preset: 'static' },
+
   // The workspace packages ship TypeScript source.
   build: { transpile: ['@tirunculus/morph'] },
 
