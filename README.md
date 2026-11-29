@@ -69,7 +69,10 @@ Recordings, when the Latin on the site changes:
 
 ```bash
 pnpm audio            # regenerate every clip in every voice (needs ffmpeg; see tools/audio/README.md)
+pnpm audio:publish    # copy new clips to audio.tirunculus.com (needs SSH access to that server)
 ```
+
+The recordings are not in the repository. To hear them while developing without generating them yourself, put `NUXT_PUBLIC_AUDIO_BASE=https://audio.tirunculus.com` in `apps/site/.env`.
 
 `pnpm test:e2e` runs against the generated site, so run `pnpm build` first. The first time, install its browser with `pnpm --filter @tirunculus/site exec playwright install chromium`.
 

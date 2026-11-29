@@ -49,7 +49,7 @@ for (const path of ['/settings', '/voices'])
 test('clicking a Latin word plays its recording in the default voice', async ({ page }) => {
   await page.goto('/')
   const clip = page.waitForResponse(
-    (r) => r.url().includes('/audio/isabella/') && r.url().endsWith('.mp3'),
+    (r) => r.url().includes('/isabella/') && r.url().endsWith('.mp3'),
   )
   await page.getByRole('button', { name: 'Play tīrunculōrum' }).click()
   expect((await clip).ok()).toBe(true)
@@ -59,7 +59,7 @@ test('a word can be played from the keyboard and from its menu', async ({ page }
   await page.goto('/')
   const word = page.getByRole('button', { name: 'Play verbīs' }).first()
 
-  let clip = page.waitForResponse((r) => r.url().includes('/audio/') && r.url().endsWith('.mp3'))
+  let clip = page.waitForResponse((r) => r.url().endsWith('.mp3'))
   await word.focus()
   await page.keyboard.press('Enter')
   expect((await clip).ok()).toBe(true)
@@ -67,7 +67,7 @@ test('a word can be played from the keyboard and from its menu', async ({ page }
   // A different word, so that its recording is fetched and not taken from the cache.
   await page.getByRole('button', { name: 'Play verba' }).first().click({ button: 'right' })
   await expect(page.getByRole('menuitem', { name: 'Choose a voice' })).toBeVisible()
-  clip = page.waitForResponse((r) => r.url().includes('/audio/') && r.url().endsWith('.mp3'))
+  clip = page.waitForResponse((r) => r.url().endsWith('.mp3'))
   await page.getByRole('menuitem', { name: 'Play this' }).click()
   expect((await clip).ok()).toBe(true)
 })
@@ -90,7 +90,7 @@ test('the voice chosen in Settings is remembered and used', async ({ page }) => 
   await page.goto('/')
   const clip = page.waitForResponse((r) => r.url().endsWith('.mp3'))
   await page.getByRole('button', { name: 'Play tīrunculōrum' }).click()
-  expect((await clip).url()).toContain('/audio/lily/')
+  expect((await clip).url()).toContain('/lily/')
 
   await page.goto('/settings')
   await expect(page.getByRole('radio', { name: /^Lily/ })).toBeChecked()
@@ -103,6 +103,6 @@ test('the Voices page plays its samples in the voice picked there', async ({ pag
   const clip = page.waitForResponse((r) => r.url().endsWith('.mp3'))
   await page.getByRole('button', { name: 'Play the sentence: Carpe diem.' }).click()
   const response = await clip
-  expect(response.url()).toContain('/audio/george/')
+  expect(response.url()).toContain('/george/')
   expect(response.ok()).toBe(true)
 })

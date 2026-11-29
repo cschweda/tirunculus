@@ -40,10 +40,10 @@ function stop() {
 }
 
 /** Play one clip. Resolves true when it has finished, false if it could not be played. */
-function playClip(text: string, voice: string, mine: number): Promise<boolean> {
+function playClip(base: string, text: string, voice: string, mine: number): Promise<boolean> {
   return new Promise((resolve) => {
     if (mine !== request) return resolve(false)
-    const audio = new Audio(`/audio/${clipPath(text, voice)}`)
+    const audio = new Audio(`${base}/${clipPath(text, voice)}`)
     player = audio
     audio.addEventListener('ended', () => resolve(true), { once: true })
     audio.addEventListener('error', () => resolve(false), { once: true })
@@ -56,6 +56,7 @@ const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 export function useLatinAudio() {
   const toast = useToast()
+  const base = String(useRuntimeConfig().public.audioBase).replace(/\/$/, '')
   onMounted(loadSettings)
 
   /**
@@ -66,13 +67,13 @@ export function useLatinAudio() {
     if (!transcribe(text)) return
     stop()
     const mine = request
-    if (await playClip(text, voice, mine)) return
+    if (await playClip(base, text, voice, mine)) return
     if (mine !== request) return
 
     const words = wordsOf(text)
     if (words.length > 1) {
       for (const word of words) {
-        const played = await playClip(word, voice, mine)
+        const played = await playClip(base, word, voice, mine)
         if (mine !== request) return
         if (!played) return noRecording(word)
         await pause(140)
