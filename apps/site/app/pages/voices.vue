@@ -43,6 +43,14 @@ const groups = [
       'Carpe diem.',
       'Dum spīrō, spērō.',
       'Errāre hūmānum est.',
+      'Sī vīs pācem, parā bellum.',
+      'Amīcus certus in rē incertā cernitur.',
+      'Dulce et decōrum est prō patriā morī.',
+      'Nōn scholae sed vītae discimus.',
+      'Audentēs fortūna iuvat.',
+      'Mēns sāna in corpore sānō.',
+      'Ars longa, vīta brevis.',
+      'Vīvere est cōgitāre.',
     ],
   },
 ]
@@ -205,7 +213,7 @@ function speak(text: string, voiceId: string, spoken: string, label: string) {
       <div class="table-card" role="region" aria-labelledby="voices-caption" tabindex="0">
         <table>
           <caption id="voices-caption">
-            Eighteen words and ten sentences · Six voices
+            Eighteen words and eighteen sentences · Six voices
           </caption>
           <thead>
             <tr>
