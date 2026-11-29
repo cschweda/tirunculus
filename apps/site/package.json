@@ -1,0 +1,30 @@
+{
+  "name": "@tirunculus/site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "brand": "cp ../../brand/og-image.png public/og-image.png",
+    "dev": "pnpm brand && nuxt dev",
+    "build": "pnpm brand && nuxt generate",
+    "preview": "serve .output/public --listen 3000 --no-clipboard",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@nuxt/ui": "^4.13.1",
+    "@tirunculus/morph": "workspace:*",
+    "nuxt": "^4.7.0",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "serve": "^14.2.8",
+    "typescript": "~6.0.3",
+    "vue-tsc": "^3.3.14"
+  }
+}

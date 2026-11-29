@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+@import '@nuxt/ui';
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+}
+
+/* Design tokens: docs/DESIGN.md section 10.2. */
+:root {
+  --bg: #0b0b0c;
+  --surface: #141416;
+  --rule: #2a2a2e;
+  --text: #f3f1ea;
+  --muted: #8e8c85;
+  --control: #6b6a64;
+  --accent: #f2b33d;
+  --good: #5fd39a;
+  --bad: #ff6b5e;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-feature-settings: 'tnum' 1;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
