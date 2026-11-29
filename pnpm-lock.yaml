@@ -190,6 +190,12 @@ importers:
       '@nuxt/ui':
         specifier: ^4.13.1
         version: 4.13.1(f200d351b0300df8a1301aa0969e3cd6)
+      '@tirunculus/audio':
+        specifier: workspace:*
+        version: link:../../packages/audio
+      '@tirunculus/content':
+        specifier: workspace:*
+        version: link:../../packages/content
       '@tirunculus/morph':
         specifier: workspace:*
         version: link:../../packages/morph
@@ -222,7 +228,21 @@ importers:
         specifier: ^3.3.14
         version: 3.3.14(typescript@6.0.3)
 
-  packages/content: {}
+  packages/audio:
+    dependencies:
+      '@tirunculus/morph':
+        specifier: workspace:*
+        version: link:../morph
+
+  packages/content:
+    dependencies:
+      '@tirunculus/morph':
+        specifier: workspace:*
+        version: link:../morph
+    devDependencies:
+      '@tirunculus/audio':
+        specifier: workspace:*
+        version: link:../audio
 
   packages/morph: {}
 
