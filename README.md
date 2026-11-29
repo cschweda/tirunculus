@@ -10,7 +10,7 @@ Site: [tirunculus.com](https://tirunculus.com) (not yet live)
 
 ## Status
 
-Design stage. No application code yet. The next step is Phase 0 (the scaffold and a teaser page), described in `docs/KICKOFF.md`.
+Phase 0 is done: the workspace, the checks, and a one-page teaser. The next step is Phase 1, the morphology engine for nouns and adjectives, described in `docs/KICKOFF.md`.
 
 ## What it will be
 
@@ -32,20 +32,41 @@ Design stage. No application code yet. The next step is Phase 0 (the scaffold an
 | [`ui/`](ui/README.md) | Static HTML mockups and screenshots. The visual reference, not production code. |
 | [`brand/`](brand/) | The sharing image and its HTML source. |
 
-## Planned layout
+## Layout
 
 ```
 packages/morph      Pure TypeScript morphology engine. Zero runtime dependencies.
 packages/content    YAML content, validator, compiler to JSON.
 apps/site           The Nuxt 4 site, statically generated.
-tools/audio         Build-time audio pipeline.
+tools/audio         Build-time audio pipeline (a later phase; not yet present).
 ```
 
 Stack: Nuxt 4, Nuxt UI v4, TypeScript (strict), pnpm workspaces, Vitest, Playwright with axe, Node 24, Netlify.
 
 ## Install, run, test, build
 
-To be written in Phase 0, when there is something to install.
+You need Node 24 (`nvm use` reads `.nvmrc`) and pnpm.
+
+```bash
+pnpm install          # install everything in the workspace
+pnpm dev              # run the site at http://localhost:3000
+pnpm build            # generate the static site into apps/site/.output/public
+pnpm preview          # serve the generated site at http://localhost:3000
+```
+
+Checks, which also run on every pull request:
+
+```bash
+pnpm lint             # ESLint
+pnpm format:check     # Prettier (pnpm format rewrites files)
+pnpm typecheck        # TypeScript, in every package and the site
+pnpm test             # unit tests (Vitest)
+pnpm test:e2e         # end-to-end and axe accessibility tests (Playwright)
+```
+
+`pnpm test:e2e` runs against the generated site, so run `pnpm build` first. The first time, install its browser with `pnpm --filter @tirunculus/site exec playwright install chromium`.
+
+TypeScript is held at 6.0 because the linting and Vue type-checking tools do not yet support TypeScript 7.
 
 ## Branches and deploys
 

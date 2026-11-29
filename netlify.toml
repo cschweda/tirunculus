@@ -1,0 +1,26 @@
+# Static deploy. `nuxt generate` writes the whole site to apps/site/.output/public.
+# Production deploys (the `main` branch) cost credits; branch deploys do not.
+# See docs/DESIGN.md section 11.1.
+
+[build]
+  command = "pnpm build"
+  publish = "apps/site/.output/public"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/_nuxt/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/_fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
