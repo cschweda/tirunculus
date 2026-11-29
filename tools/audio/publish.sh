@@ -15,7 +15,8 @@ URL="${AUDIO_URL:-https://audio.tirunculus.com}"
 [ -d "$SOURCE" ] || { echo "No recordings in $SOURCE. Run: pnpm audio" >&2; exit 1; }
 
 echo "Copying $(find "$SOURCE" -name '*.mp3' | wc -l | tr -d ' ') recordings to $REMOTE"
-rsync -az --info=stats1 --include='*/' --include='*.mp3' --exclude='*' "$SOURCE" "$REMOTE"
+rsync -az --stats -e 'ssh -o StrictHostKeyChecking=accept-new' --include='*/' --include='*.mp3' --exclude='*' "$SOURCE" "$REMOTE" |
+  grep -E 'files transferred|total size' || true
 
 # Check that one recording from each voice can be fetched by a browser.
 failed=0

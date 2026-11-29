@@ -780,7 +780,8 @@ These are rough estimates to be replaced with real counts once the engine exists
 - **Hosting:** object storage with a CDN, on its own subdomain, with long cache lifetimes. Not in the repository and not in the Netlify deploy.
 - **Launch subset:** if the full library is not ready, ship the clips for every form that appears in course content (headwords, model tables, vocabulary, sentences) and add the rest later. The file naming makes this invisible to the site.
 - **Cost:** none. The model runs on a developer's machine.
-- **For now** the clips are few (a little over a megabyte) and are committed under `apps/site/public/audio`. They move to object storage when the library outgrows the repository.
+- **Where they live:** on a web server the project already runs, at `audio.tirunculus.com`, as plain files with a one-year cache lifetime. `pnpm audio:publish` copies new clips there. They are not in the repository and not in the Netlify deploy. No paid storage is used.
+- **Bandwidth:** a word is about 9 KB and a sentence about 25 KB, and each is fetched once per browser. A thousand learners a day is on the order of 90 GB a month.
 
 ### 9.7 The speech model
 
@@ -892,7 +893,7 @@ The mockups in `ui/` are the visual reference. Dark by default, with a light the
 | **1. Nouns** | `morph`: nouns, adjectives; syllables, stress, IPA | All noun and adjective fixtures pass |
 | **2. Verbs** | `morph`: verbs, participles, irregulars; pronouns as stored paradigms; `analyze` | All verb and pronoun fixtures and the round-trip test pass |
 | **2a. Audio spike** | 60 test words and a few sentences through two or three British voices, feminine first; the sound mapping tuned by ear | Chris has listened to every test word and approved a default voice and a mapping |
-| **2b. Audio pipeline** | `tools/audio`; click to play, the play menu, the voice setting, sentence playback (done for the teaser, 29 November 2026); clips on object storage once there are many | Every form in Part I plays |
+| **2b. Audio pipeline** | `tools/audio`; click to play, the play menu, the voice setting, sentence playback (done for the teaser, 29 November 2026); clips served from `audio.tirunculus.com` | Every form in Part I plays |
 | **3. Content pipeline** | Schemas, validator, compiler; the registry of feature ids and the mapping from slots to them; Part I content (chapters 1–5) | The build enforces the chapter rule and the source rule |
 | **4. Vertical slice** | Chapter page, all five drills, the chapter test, completion with green checks and manual marking, scheduler, tables browser, `<LatinWord>` with the play menu | Part I is fully usable start to finish |
 | **5. Scale-up** | Parts II–X content; lexicon page; reference grammar; full audio library | Fifty chapters pass validation |
