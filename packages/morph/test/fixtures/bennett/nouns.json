@@ -1,0 +1,1212 @@
+[
+  {
+    "id": "porta",
+    "source": {
+      "id": "bennett",
+      "loc": "§20"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["porta", "portae"],
+      "cls": "n1",
+      "gender": "f"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["porta"],
+        "gen": ["portae"],
+        "dat": ["portae"],
+        "acc": ["portam"],
+        "voc": ["porta"],
+        "abl": ["portā"]
+      },
+      "pl": {
+        "nom": ["portae"],
+        "gen": ["portārum"],
+        "dat": ["portīs"],
+        "acc": ["portās"],
+        "voc": ["portae"],
+        "abl": ["portīs"]
+      }
+    }
+  },
+  {
+    "id": "hortus",
+    "source": {
+      "id": "bennett",
+      "loc": "§23"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["hortus", "hortī"],
+      "cls": "n2m",
+      "gender": "m"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["hortus"],
+        "gen": ["hortī"],
+        "dat": ["hortō"],
+        "acc": ["hortum"],
+        "voc": ["horte"],
+        "abl": ["hortō"]
+      },
+      "pl": {
+        "nom": ["hortī"],
+        "gen": ["hortōrum"],
+        "dat": ["hortīs"],
+        "acc": ["hortōs"],
+        "voc": ["hortī"],
+        "abl": ["hortīs"]
+      }
+    }
+  },
+  {
+    "id": "bellum",
+    "source": {
+      "id": "bennett",
+      "loc": "§23"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["bellum", "bellī"],
+      "cls": "n2n",
+      "gender": "n"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["bellum"],
+        "gen": ["bellī"],
+        "dat": ["bellō"],
+        "acc": ["bellum"],
+        "voc": ["bellum"],
+        "abl": ["bellō"]
+      },
+      "pl": {
+        "nom": ["bella"],
+        "gen": ["bellōrum"],
+        "dat": ["bellīs"],
+        "acc": ["bella"],
+        "voc": ["bella"],
+        "abl": ["bellīs"]
+      }
+    }
+  },
+  {
+    "id": "puer",
+    "source": {
+      "id": "bennett",
+      "loc": "§23"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["puer", "puerī"],
+      "cls": "n2m",
+      "gender": "m"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["puer"],
+        "gen": ["puerī"],
+        "dat": ["puerō"],
+        "acc": ["puerum"],
+        "voc": ["puer"],
+        "abl": ["puerō"]
+      },
+      "pl": {
+        "nom": ["puerī"],
+        "gen": ["puerōrum"],
+        "dat": ["puerīs"],
+        "acc": ["puerōs"],
+        "voc": ["puerī"],
+        "abl": ["puerīs"]
+      }
+    }
+  },
+  {
+    "id": "ager",
+    "source": {
+      "id": "bennett",
+      "loc": "§23"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["ager", "agrī"],
+      "cls": "n2m",
+      "gender": "m"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["ager"],
+        "gen": ["agrī"],
+        "dat": ["agrō"],
+        "acc": ["agrum"],
+        "voc": ["ager"],
+        "abl": ["agrō"]
+      },
+      "pl": {
+        "nom": ["agrī"],
+        "gen": ["agrōrum"],
+        "dat": ["agrīs"],
+        "acc": ["agrōs"],
+        "voc": ["agrī"],
+        "abl": ["agrīs"]
+      }
+    }
+  },
+  {
+    "id": "vir",
+    "source": {
+      "id": "bennett",
+      "loc": "§23"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["vir", "virī"],
+      "cls": "n2m",
+      "gender": "m"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["vir"],
+        "gen": ["virī"],
+        "dat": ["virō"],
+        "acc": ["virum"],
+        "voc": ["vir"],
+        "abl": ["virō"]
+      },
+      "pl": {
+        "nom": ["virī"],
+        "gen": ["virōrum"],
+        "dat": ["virīs"],
+        "acc": ["virōs"],
+        "voc": ["virī"],
+        "abl": ["virīs"]
+      }
+    }
+  },
+  {
+    "id": "princeps",
+    "source": {
+      "id": "bennett",
+      "loc": "§31"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["prīnceps", "prīncipis"],
+      "cls": "n3c",
+      "gender": "m"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["prīnceps"],
+        "gen": ["prīncipis"],
+        "dat": ["prīncipī"],
+        "acc": ["prīncipem"],
+        "voc": ["prīnceps"],
+        "abl": ["prīncipe"]
+      },
+      "pl": {
+        "nom": ["prīncipēs"],
+        "gen": ["prīncipum"],
+        "dat": ["prīncipibus"],
+        "acc": ["prīncipēs"],
+        "voc": ["prīncipēs"],
+        "abl": ["prīncipibus"]
+      }
+    }
+  },
+  {
+    "id": "remex",
+    "source": {
+      "id": "bennett",
+      "loc": "§32"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["rēmex", "rēmigis"],
+      "cls": "n3c",
+      "gender": "m"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["rēmex"],
+        "gen": ["rēmigis"],
+        "dat": ["rēmigī"],
+        "acc": ["rēmigem"],
+        "voc": ["rēmex"],
+        "abl": ["rēmige"]
+      },
+      "pl": {
+        "nom": ["rēmigēs"],
+        "gen": ["rēmigum"],
+        "dat": ["rēmigibus"],
+        "acc": ["rēmigēs"],
+        "voc": ["rēmigēs"],
+        "abl": ["rēmigibus"]
+      }
+    }
+  },
+  {
+    "id": "dux",
+    "source": {
+      "id": "bennett",
+      "loc": "§32"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["dux", "ducis"],
+      "cls": "n3c",
+      "gender": "c"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["dux"],
+        "gen": ["ducis"],
+        "dat": ["ducī"],
+        "acc": ["ducem"],
+        "voc": ["dux"],
+        "abl": ["duce"]
+      },
+      "pl": {
+        "nom": ["ducēs"],
+        "gen": ["ducum"],
+        "dat": ["ducibus"],
+        "acc": ["ducēs"],
+        "voc": ["ducēs"],
+        "abl": ["ducibus"]
+      }
+    }
+  },
+  {
+    "id": "lapis",
+    "source": {
+      "id": "bennett",
+      "loc": "§33"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["lapis", "lapidis"],
+      "cls": "n3c",
+      "gender": "m"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["lapis"],
+        "gen": ["lapidis"],
+        "dat": ["lapidī"],
+        "acc": ["lapidem"],
+        "voc": ["lapis"],
+        "abl": ["lapide"]
+      },
+      "pl": {
+        "nom": ["lapidēs"],
+        "gen": ["lapidum"],
+        "dat": ["lapidibus"],
+        "acc": ["lapidēs"],
+        "voc": ["lapidēs"],
+        "abl": ["lapidibus"]
+      }
+    }
+  },
+  {
+    "id": "miles",
+    "source": {
+      "id": "bennett",
+      "loc": "§33"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["mīles", "mīlitis"],
+      "cls": "n3c",
+      "gender": "m"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["mīles"],
+        "gen": ["mīlitis"],
+        "dat": ["mīlitī"],
+        "acc": ["mīlitem"],
+        "voc": ["mīles"],
+        "abl": ["mīlite"]
+      },
+      "pl": {
+        "nom": ["mīlitēs"],
+        "gen": ["mīlitum"],
+        "dat": ["mīlitibus"],
+        "acc": ["mīlitēs"],
+        "voc": ["mīlitēs"],
+        "abl": ["mīlitibus"]
+      }
+    }
+  },
+  {
+    "id": "vigil",
+    "source": {
+      "id": "bennett",
+      "loc": "§34"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["vigil", "vigilis"],
+      "cls": "n3c",
+      "gender": "m"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["vigil"],
+        "gen": ["vigilis"],
+        "dat": ["vigilī"],
+        "acc": ["vigilem"],
+        "voc": ["vigil"],
+        "abl": ["vigile"]
+      },
+      "pl": {
+        "nom": ["vigilēs"],
+        "gen": ["vigilum"],
+        "dat": ["vigilibus"],
+        "acc": ["vigilēs"],
+        "voc": ["vigilēs"],
+        "abl": ["vigilibus"]
+      }
+    }
+  },
+  {
+    "id": "victor",
+    "source": {
+      "id": "bennett",
+      "loc": "§34"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["victor", "victōris"],
+      "cls": "n3c",
+      "gender": "m"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["victor"],
+        "gen": ["victōris"],
+        "dat": ["victōrī"],
+        "acc": ["victōrem"],
+        "voc": ["victor"],
+        "abl": ["victōre"]
+      },
+      "pl": {
+        "nom": ["victōrēs"],
+        "gen": ["victōrum"],
+        "dat": ["victōribus"],
+        "acc": ["victōrēs"],
+        "voc": ["victōrēs"],
+        "abl": ["victōribus"]
+      }
+    }
+  },
+  {
+    "id": "aequor",
+    "source": {
+      "id": "bennett",
+      "loc": "§34"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["aequor", "aequoris"],
+      "cls": "n3n",
+      "gender": "n"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["aequor"],
+        "gen": ["aequoris"],
+        "dat": ["aequorī"],
+        "acc": ["aequor"],
+        "voc": ["aequor"],
+        "abl": ["aequore"]
+      },
+      "pl": {
+        "nom": ["aequora"],
+        "gen": ["aequorum"],
+        "dat": ["aequoribus"],
+        "acc": ["aequora"],
+        "voc": ["aequora"],
+        "abl": ["aequoribus"]
+      }
+    }
+  },
+  {
+    "id": "leo",
+    "source": {
+      "id": "bennett",
+      "loc": "§35"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["leō", "leōnis"],
+      "cls": "n3c",
+      "gender": "m"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["leō"],
+        "gen": ["leōnis"],
+        "dat": ["leōnī"],
+        "acc": ["leōnem"],
+        "voc": ["leō"],
+        "abl": ["leōne"]
+      },
+      "pl": {
+        "nom": ["leōnēs"],
+        "gen": ["leōnum"],
+        "dat": ["leōnibus"],
+        "acc": ["leōnēs"],
+        "voc": ["leōnēs"],
+        "abl": ["leōnibus"]
+      }
+    }
+  },
+  {
+    "id": "nomen",
+    "source": {
+      "id": "bennett",
+      "loc": "§35"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["nōmen", "nōminis"],
+      "cls": "n3n",
+      "gender": "n"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["nōmen"],
+        "gen": ["nōminis"],
+        "dat": ["nōminī"],
+        "acc": ["nōmen"],
+        "voc": ["nōmen"],
+        "abl": ["nōmine"]
+      },
+      "pl": {
+        "nom": ["nōmina"],
+        "gen": ["nōminum"],
+        "dat": ["nōminibus"],
+        "acc": ["nōmina"],
+        "voc": ["nōmina"],
+        "abl": ["nōminibus"]
+      }
+    }
+  },
+  {
+    "id": "mos",
+    "source": {
+      "id": "bennett",
+      "loc": "§36"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["mōs", "mōris"],
+      "cls": "n3c",
+      "gender": "m"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["mōs"],
+        "gen": ["mōris"],
+        "dat": ["mōrī"],
+        "acc": ["mōrem"],
+        "voc": ["mōs"],
+        "abl": ["mōre"]
+      },
+      "pl": {
+        "nom": ["mōrēs"],
+        "gen": ["mōrum"],
+        "dat": ["mōribus"],
+        "acc": ["mōrēs"],
+        "voc": ["mōrēs"],
+        "abl": ["mōribus"]
+      }
+    }
+  },
+  {
+    "id": "genus",
+    "source": {
+      "id": "bennett",
+      "loc": "§36"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["genus", "generis"],
+      "cls": "n3n",
+      "gender": "n"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["genus"],
+        "gen": ["generis"],
+        "dat": ["generī"],
+        "acc": ["genus"],
+        "voc": ["genus"],
+        "abl": ["genere"]
+      },
+      "pl": {
+        "nom": ["genera"],
+        "gen": ["generum"],
+        "dat": ["generibus"],
+        "acc": ["genera"],
+        "voc": ["genera"],
+        "abl": ["generibus"]
+      }
+    }
+  },
+  {
+    "id": "honor",
+    "source": {
+      "id": "bennett",
+      "loc": "§36"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["honor", "honōris"],
+      "cls": "n3c",
+      "gender": "m"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["honor"],
+        "gen": ["honōris"],
+        "dat": ["honōrī"],
+        "acc": ["honōrem"],
+        "voc": ["honor"],
+        "abl": ["honōre"]
+      },
+      "pl": {
+        "nom": ["honōrēs"],
+        "gen": ["honōrum"],
+        "dat": ["honōribus"],
+        "acc": ["honōrēs"],
+        "voc": ["honōrēs"],
+        "abl": ["honōribus"]
+      }
+    }
+  },
+  {
+    "id": "tussis",
+    "source": {
+      "id": "bennett",
+      "loc": "§38"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["tussis", "tussis"],
+      "cls": "n3i",
+      "gender": "f",
+      "overrides": {
+        "acc.sg": "tussim",
+        "abl.sg": "tussī"
+      }
+    },
+    "forms": {
+      "sg": {
+        "nom": ["tussis"],
+        "gen": ["tussis"],
+        "dat": ["tussī"],
+        "acc": ["tussim"],
+        "voc": ["tussis"],
+        "abl": ["tussī"]
+      },
+      "pl": {
+        "nom": ["tussēs"],
+        "gen": ["tussium"],
+        "dat": ["tussibus"],
+        "acc": ["tussīs", "tussēs"],
+        "voc": ["tussēs"],
+        "abl": ["tussibus"]
+      }
+    }
+  },
+  {
+    "id": "ignis",
+    "source": {
+      "id": "bennett",
+      "loc": "§38"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["īgnis", "īgnis"],
+      "cls": "n3i",
+      "gender": "m",
+      "overrides": {
+        "abl.sg": ["īgnī", "īgne"]
+      }
+    },
+    "forms": {
+      "sg": {
+        "nom": ["īgnis"],
+        "gen": ["īgnis"],
+        "dat": ["īgnī"],
+        "acc": ["īgnem"],
+        "voc": ["īgnis"],
+        "abl": ["īgnī", "īgne"]
+      },
+      "pl": {
+        "nom": ["īgnēs"],
+        "gen": ["īgnium"],
+        "dat": ["īgnibus"],
+        "acc": ["īgnīs", "īgnēs"],
+        "voc": ["īgnēs"],
+        "abl": ["īgnibus"]
+      }
+    }
+  },
+  {
+    "id": "hostis",
+    "source": {
+      "id": "bennett",
+      "loc": "§38"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["hostis", "hostis"],
+      "cls": "n3i",
+      "gender": "c"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["hostis"],
+        "gen": ["hostis"],
+        "dat": ["hostī"],
+        "acc": ["hostem"],
+        "voc": ["hostis"],
+        "abl": ["hoste"]
+      },
+      "pl": {
+        "nom": ["hostēs"],
+        "gen": ["hostium"],
+        "dat": ["hostibus"],
+        "acc": ["hostīs", "hostēs"],
+        "voc": ["hostēs"],
+        "abl": ["hostibus"]
+      }
+    }
+  },
+  {
+    "id": "sedile",
+    "source": {
+      "id": "bennett",
+      "loc": "§39"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["sedīle", "sedīlis"],
+      "cls": "n3in",
+      "gender": "n"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["sedīle"],
+        "gen": ["sedīlis"],
+        "dat": ["sedīlī"],
+        "acc": ["sedīle"],
+        "voc": ["sedīle"],
+        "abl": ["sedīlī"]
+      },
+      "pl": {
+        "nom": ["sedīlia"],
+        "gen": ["sedīlium"],
+        "dat": ["sedīlibus"],
+        "acc": ["sedīlia"],
+        "voc": ["sedīlia"],
+        "abl": ["sedīlibus"]
+      }
+    }
+  },
+  {
+    "id": "animal",
+    "source": {
+      "id": "bennett",
+      "loc": "§39"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["animal", "animālis"],
+      "cls": "n3in",
+      "gender": "n"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["animal"],
+        "gen": ["animālis"],
+        "dat": ["animālī"],
+        "acc": ["animal"],
+        "voc": ["animal"],
+        "abl": ["animālī"]
+      },
+      "pl": {
+        "nom": ["animālia"],
+        "gen": ["animālium"],
+        "dat": ["animālibus"],
+        "acc": ["animālia"],
+        "voc": ["animālia"],
+        "abl": ["animālibus"]
+      }
+    }
+  },
+  {
+    "id": "calcar",
+    "source": {
+      "id": "bennett",
+      "loc": "§39"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["calcar", "calcāris"],
+      "cls": "n3in",
+      "gender": "n"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["calcar"],
+        "gen": ["calcāris"],
+        "dat": ["calcārī"],
+        "acc": ["calcar"],
+        "voc": ["calcar"],
+        "abl": ["calcārī"]
+      },
+      "pl": {
+        "nom": ["calcāria"],
+        "gen": ["calcārium"],
+        "dat": ["calcāribus"],
+        "acc": ["calcāria"],
+        "voc": ["calcāria"],
+        "abl": ["calcāribus"]
+      }
+    }
+  },
+  {
+    "id": "caedes",
+    "source": {
+      "id": "bennett",
+      "loc": "§40"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["caedēs", "caedis"],
+      "cls": "n3m",
+      "gender": "f"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["caedēs"],
+        "gen": ["caedis"],
+        "dat": ["caedī"],
+        "acc": ["caedem"],
+        "voc": ["caedēs"],
+        "abl": ["caede"]
+      },
+      "pl": {
+        "nom": ["caedēs"],
+        "gen": ["caedium"],
+        "dat": ["caedibus"],
+        "acc": ["caedēs", "caedīs"],
+        "voc": ["caedēs"],
+        "abl": ["caedibus"]
+      }
+    }
+  },
+  {
+    "id": "arx",
+    "source": {
+      "id": "bennett",
+      "loc": "§40"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["arx", "arcis"],
+      "cls": "n3m",
+      "gender": "f"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["arx"],
+        "gen": ["arcis"],
+        "dat": ["arcī"],
+        "acc": ["arcem"],
+        "voc": ["arx"],
+        "abl": ["arce"]
+      },
+      "pl": {
+        "nom": ["arcēs"],
+        "gen": ["arcium"],
+        "dat": ["arcibus"],
+        "acc": ["arcēs", "arcīs"],
+        "voc": ["arcēs"],
+        "abl": ["arcibus"]
+      }
+    }
+  },
+  {
+    "id": "linter",
+    "source": {
+      "id": "bennett",
+      "loc": "§40"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["linter", "lintris"],
+      "cls": "n3m",
+      "gender": "f"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["linter"],
+        "gen": ["lintris"],
+        "dat": ["lintrī"],
+        "acc": ["lintrem"],
+        "voc": ["linter"],
+        "abl": ["lintre"]
+      },
+      "pl": {
+        "nom": ["lintrēs"],
+        "gen": ["lintrium"],
+        "dat": ["lintribus"],
+        "acc": ["lintrēs", "lintrīs"],
+        "voc": ["lintrēs"],
+        "abl": ["lintribus"]
+      }
+    }
+  },
+  {
+    "id": "vis",
+    "source": {
+      "id": "bennett",
+      "loc": "§41"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["vīs", "vīs"],
+      "cls": "n3i",
+      "gender": "f",
+      "lacks": ["gen.sg", "dat.sg"],
+      "overrides": {
+        "acc.sg": "vim",
+        "abl.sg": "vī",
+        "nom.pl": "vīrēs",
+        "gen.pl": "vīrium",
+        "dat.pl": "vīribus",
+        "acc.pl": "vīrēs",
+        "voc.pl": "vīrēs",
+        "abl.pl": "vīribus"
+      }
+    },
+    "forms": {
+      "sg": {
+        "nom": ["vīs"],
+        "gen": [],
+        "dat": [],
+        "acc": ["vim"],
+        "voc": ["vīs"],
+        "abl": ["vī"]
+      },
+      "pl": {
+        "nom": ["vīrēs"],
+        "gen": ["vīrium"],
+        "dat": ["vīribus"],
+        "acc": ["vīrēs"],
+        "voc": ["vīrēs"],
+        "abl": ["vīribus"]
+      }
+    },
+    "note": "Irregular by override (DESIGN 8.2). Bennett prints the accusative plural as vīrēs only."
+  },
+  {
+    "id": "iuppiter",
+    "source": {
+      "id": "bennett",
+      "loc": "§41"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["Iuppiter", "Iovis"],
+      "cls": "n3c",
+      "gender": "m",
+      "lacks": ["*.pl"]
+    },
+    "forms": {
+      "sg": {
+        "nom": ["Iuppiter"],
+        "gen": ["Iovis"],
+        "dat": ["Iovī"],
+        "acc": ["Iovem"],
+        "voc": ["Iuppiter"],
+        "abl": ["Iove"]
+      },
+      "pl": {
+        "nom": [],
+        "gen": [],
+        "dat": [],
+        "acc": [],
+        "voc": [],
+        "abl": []
+      }
+    },
+    "note": "Bennett writes Juppiter, Jovis; consonantal i is written i here (DESIGN 3.4)."
+  },
+  {
+    "id": "senex",
+    "source": {
+      "id": "bennett",
+      "loc": "§42"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["senex", "senis"],
+      "cls": "n3c",
+      "gender": "m"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["senex"],
+        "gen": ["senis"],
+        "dat": ["senī"],
+        "acc": ["senem"],
+        "voc": ["senex"],
+        "abl": ["sene"]
+      },
+      "pl": {
+        "nom": ["senēs"],
+        "gen": ["senum"],
+        "dat": ["senibus"],
+        "acc": ["senēs"],
+        "voc": ["senēs"],
+        "abl": ["senibus"]
+      }
+    }
+  },
+  {
+    "id": "caro",
+    "source": {
+      "id": "bennett",
+      "loc": "§42"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["carō", "carnis"],
+      "cls": "n3m",
+      "gender": "f",
+      "overrides": {
+        "acc.pl": "carnēs"
+      }
+    },
+    "forms": {
+      "sg": {
+        "nom": ["carō"],
+        "gen": ["carnis"],
+        "dat": ["carnī"],
+        "acc": ["carnem"],
+        "voc": ["carō"],
+        "abl": ["carne"]
+      },
+      "pl": {
+        "nom": ["carnēs"],
+        "gen": ["carnium"],
+        "dat": ["carnibus"],
+        "acc": ["carnēs"],
+        "voc": ["carnēs"],
+        "abl": ["carnibus"]
+      }
+    },
+    "note": "Bennett prints the accusative plural as carnēs only, so it is fixed by override."
+  },
+  {
+    "id": "os",
+    "source": {
+      "id": "bennett",
+      "loc": "§42"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["os", "ossis"],
+      "cls": "n3n",
+      "gender": "n",
+      "overrides": {
+        "gen.pl": "ossium"
+      }
+    },
+    "forms": {
+      "sg": {
+        "nom": ["os"],
+        "gen": ["ossis"],
+        "dat": ["ossī"],
+        "acc": ["os"],
+        "voc": ["os"],
+        "abl": ["osse"]
+      },
+      "pl": {
+        "nom": ["ossa"],
+        "gen": ["ossium"],
+        "dat": ["ossibus"],
+        "acc": ["ossa"],
+        "voc": ["ossa"],
+        "abl": ["ossibus"]
+      }
+    }
+  },
+  {
+    "id": "fructus",
+    "source": {
+      "id": "bennett",
+      "loc": "§48"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["frūctus", "frūctūs"],
+      "cls": "n4m",
+      "gender": "m"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["frūctus"],
+        "gen": ["frūctūs"],
+        "dat": ["frūctuī"],
+        "acc": ["frūctum"],
+        "voc": ["frūctus"],
+        "abl": ["frūctū"]
+      },
+      "pl": {
+        "nom": ["frūctūs"],
+        "gen": ["frūctuum"],
+        "dat": ["frūctibus"],
+        "acc": ["frūctūs"],
+        "voc": ["frūctūs"],
+        "abl": ["frūctibus"]
+      }
+    }
+  },
+  {
+    "id": "cornu",
+    "source": {
+      "id": "bennett",
+      "loc": "§48"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["cornū", "cornūs"],
+      "cls": "n4n",
+      "gender": "n"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["cornū"],
+        "gen": ["cornūs"],
+        "dat": ["cornū"],
+        "acc": ["cornū"],
+        "voc": ["cornū"],
+        "abl": ["cornū"]
+      },
+      "pl": {
+        "nom": ["cornua"],
+        "gen": ["cornuum"],
+        "dat": ["cornibus"],
+        "acc": ["cornua"],
+        "voc": ["cornua"],
+        "abl": ["cornibus"]
+      }
+    }
+  },
+  {
+    "id": "dies",
+    "source": {
+      "id": "bennett",
+      "loc": "§51"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["diēs", "diēī"],
+      "cls": "n5",
+      "gender": "m"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["diēs"],
+        "gen": ["diēī"],
+        "dat": ["diēī"],
+        "acc": ["diem"],
+        "voc": ["diēs"],
+        "abl": ["diē"]
+      },
+      "pl": {
+        "nom": ["diēs"],
+        "gen": ["diērum"],
+        "dat": ["diēbus"],
+        "acc": ["diēs"],
+        "voc": ["diēs"],
+        "abl": ["diēbus"]
+      }
+    }
+  },
+  {
+    "id": "res",
+    "source": {
+      "id": "bennett",
+      "loc": "§51"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["rēs", "reī"],
+      "cls": "n5",
+      "gender": "f"
+    },
+    "forms": {
+      "sg": {
+        "nom": ["rēs"],
+        "gen": ["reī"],
+        "dat": ["reī"],
+        "acc": ["rem"],
+        "voc": ["rēs"],
+        "abl": ["rē"]
+      },
+      "pl": {
+        "nom": ["rēs"],
+        "gen": ["rērum"],
+        "dat": ["rēbus"],
+        "acc": ["rēs"],
+        "voc": ["rēs"],
+        "abl": ["rēbus"]
+      }
+    }
+  },
+  {
+    "id": "deus",
+    "source": {
+      "id": "bennett",
+      "loc": "§25.4"
+    },
+    "lexeme": {
+      "pos": "noun",
+      "parts": ["deus", "deī"],
+      "cls": "n2m",
+      "gender": "m",
+      "lacks": ["voc.sg"],
+      "overrides": {
+        "nom.pl": ["dī", "deī"],
+        "gen.pl": ["deōrum", "deum"],
+        "dat.pl": ["dīs", "deīs"],
+        "voc.pl": ["dī", "deī"],
+        "abl.pl": ["dīs", "deīs"]
+      }
+    },
+    "forms": {
+      "sg": {
+        "voc": []
+      },
+      "pl": {
+        "nom": ["dī", "deī"],
+        "gen": ["deōrum", "deum"],
+        "dat": ["dīs", "deīs"],
+        "acc": ["deōs"],
+        "voc": ["dī", "deī"],
+        "abl": ["dīs", "deīs"]
+      }
+    },
+    "note": "Irregular by override (DESIGN 8.2). Bennett prints the plural only; the singular is regular and lacks the vocative."
+  }
+]

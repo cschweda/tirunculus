@@ -1,0 +1,192 @@
+[
+  {
+    "id": "silva",
+    "source": { "id": "original", "by": "Claude, for review by Christopher Schweda" },
+    "lexeme": { "pos": "noun", "parts": ["silva", "silvae"], "cls": "n1", "gender": "f" },
+    "forms": {
+      "sg": {
+        "nom": "silva",
+        "gen": "silvae",
+        "dat": "silvae",
+        "acc": "silvam",
+        "abl": "silvā",
+        "voc": "silva"
+      },
+      "pl": {
+        "nom": "silvae",
+        "gen": "silvārum",
+        "dat": "silvīs",
+        "acc": "silvās",
+        "abl": "silvīs",
+        "voc": "silvae"
+      }
+    }
+  },
+  {
+    "id": "tirunculus",
+    "source": { "id": "original", "by": "Claude, for review by Christopher Schweda" },
+    "lexeme": { "pos": "noun", "parts": ["tīrunculus", "tīrunculī"], "cls": "n2m", "gender": "m" },
+    "forms": {
+      "sg": {
+        "nom": "tīrunculus",
+        "gen": "tīrunculī",
+        "dat": "tīrunculō",
+        "acc": "tīrunculum",
+        "abl": "tīrunculō",
+        "voc": "tīruncule"
+      },
+      "pl": {
+        "nom": "tīrunculī",
+        "gen": "tīrunculōrum",
+        "dat": "tīrunculīs",
+        "acc": "tīrunculōs",
+        "abl": "tīrunculīs",
+        "voc": "tīrunculī"
+      }
+    }
+  },
+  {
+    "id": "verbum",
+    "source": { "id": "original", "by": "Claude, for review by Christopher Schweda" },
+    "lexeme": { "pos": "noun", "parts": ["verbum", "verbī"], "cls": "n2n", "gender": "n" },
+    "forms": {
+      "sg": {
+        "nom": "verbum",
+        "gen": "verbī",
+        "dat": "verbō",
+        "acc": "verbum",
+        "abl": "verbō",
+        "voc": "verbum"
+      },
+      "pl": {
+        "nom": "verba",
+        "gen": "verbōrum",
+        "dat": "verbīs",
+        "acc": "verba",
+        "abl": "verbīs",
+        "voc": "verba"
+      }
+    }
+  },
+  {
+    "id": "gladius",
+    "source": { "id": "original", "by": "Claude, for review by Christopher Schweda" },
+    "lexeme": { "pos": "noun", "parts": ["gladius", "gladiī"], "cls": "n2m", "gender": "m" },
+    "unsure": ["voc.sg"],
+    "note": "Vocative singular: Bennett §25 gives -ī only for proper names in -ius and for fīlius, so the regular -e is used here. The form gladie is not something a Roman is known to have written. Bennett §25.2 also says the genitive singular was gladī until the reign of Augustus; only gladiī is generated.",
+    "forms": {
+      "sg": {
+        "nom": "gladius",
+        "gen": "gladiī",
+        "dat": "gladiō",
+        "acc": "gladium",
+        "abl": "gladiō",
+        "voc": "gladie"
+      },
+      "pl": {
+        "nom": "gladiī",
+        "gen": "gladiōrum",
+        "dat": "gladiīs",
+        "acc": "gladiōs",
+        "abl": "gladiīs",
+        "voc": "gladiī"
+      }
+    }
+  },
+  {
+    "id": "praesidium",
+    "source": { "id": "original", "by": "Claude, for review by Christopher Schweda" },
+    "lexeme": { "pos": "noun", "parts": ["praesidium", "praesidiī"], "cls": "n2n", "gender": "n" },
+    "note": "Bennett §25.2: the genitive singular was praesidī until the reign of Augustus; only praesidiī is generated.",
+    "forms": {
+      "sg": {
+        "nom": "praesidium",
+        "gen": "praesidiī",
+        "dat": "praesidiō",
+        "acc": "praesidium",
+        "abl": "praesidiō",
+        "voc": "praesidium"
+      },
+      "pl": {
+        "nom": "praesidia",
+        "gen": "praesidiōrum",
+        "dat": "praesidiīs",
+        "acc": "praesidia",
+        "abl": "praesidiīs",
+        "voc": "praesidia"
+      }
+    }
+  },
+  {
+    "id": "mare",
+    "source": { "id": "original", "by": "Claude, for review by Christopher Schweda" },
+    "lexeme": { "pos": "noun", "parts": ["mare", "maris"], "cls": "n3in", "gender": "n" },
+    "unsure": ["gen.pl"],
+    "note": "Declined like Bennett's sedīle (§39). Bennett §39.2 adds that the ablative is sometimes mare. The genitive plural marium follows the pattern but is rare in the authors.",
+    "forms": {
+      "sg": {
+        "nom": "mare",
+        "gen": "maris",
+        "dat": "marī",
+        "acc": "mare",
+        "abl": "marī",
+        "voc": "mare"
+      },
+      "pl": {
+        "nom": "maria",
+        "gen": "marium",
+        "dat": "maribus",
+        "acc": "maria",
+        "abl": "maribus",
+        "voc": "maria"
+      }
+    }
+  },
+  {
+    "id": "urbs",
+    "source": { "id": "original", "by": "Claude, for review by Christopher Schweda" },
+    "lexeme": { "pos": "noun", "parts": ["urbs", "urbis"], "cls": "n3m", "gender": "f" },
+    "note": "Declined like Bennett's arx (§40); Bennett names urbs in §40.1.b.",
+    "forms": {
+      "sg": {
+        "nom": "urbs",
+        "gen": "urbis",
+        "dat": "urbī",
+        "acc": "urbem",
+        "abl": "urbe",
+        "voc": "urbs"
+      },
+      "pl": {
+        "nom": "urbēs",
+        "gen": "urbium",
+        "dat": "urbibus",
+        "acc": "urbēs/urbīs",
+        "abl": "urbibus",
+        "voc": "urbēs"
+      }
+    }
+  },
+  {
+    "id": "exercitus",
+    "source": { "id": "original", "by": "Claude, for review by Christopher Schweda" },
+    "lexeme": { "pos": "noun", "parts": ["exercitus", "exercitūs"], "cls": "n4m", "gender": "m" },
+    "forms": {
+      "sg": {
+        "nom": "exercitus",
+        "gen": "exercitūs",
+        "dat": "exercituī",
+        "acc": "exercitum",
+        "abl": "exercitū",
+        "voc": "exercitus"
+      },
+      "pl": {
+        "nom": "exercitūs",
+        "gen": "exercituum",
+        "dat": "exercitibus",
+        "acc": "exercitūs",
+        "abl": "exercitibus",
+        "voc": "exercitūs"
+      }
+    }
+  }
+]
