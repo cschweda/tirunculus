@@ -3,7 +3,7 @@
 **Domain:** tirunculus.com
 **Tagline:** Latin for the raw recruit.
 **Author:** Christopher Schweda (GitHub: cschweda)
-**Status:** Draft 3, 29 November 2026 (reconciled with the kickoff: phases, fixtures, the staging workflow, adjective models, fuller vowel-shortening rules)
+**Status:** Draft 5, 29 November 2026 (audio is made by a free, open-source speech model run locally; Isabella is the default voice)
 **Repository:** <https://github.com/cschweda/tirunculus>
 **Companion:** `docs/KICKOFF.md` (the Claude Code kickoff prompt)
 
@@ -27,14 +27,14 @@ It is for two kinds of people:
 3. Declension tables in one fixed arrangement, always: cases down the first column in the order **Nominative, Genitive, Dative, Accusative, Ablative**, one column per word, singular above plural.
 4. Real Latin early. Every chapter ends with sentences from ancient authors that use only what has been taught.
 5. Every item of content traceable to a public-domain source or to original writing.
-6. Every Latin word can be heard. Right-click any word and choose **Play this** for a clear recording in classical pronunciation, spoken in a British voice.
+6. Every Latin word can be heard. Click any word, or right-click it and choose **Play this**, for a clear recording in classical pronunciation. The default voice is a clear, feminine British one, and Settings offers others. Select a whole sentence and it is spoken as a sentence. Getting the sound of classical Latin right is a first-rank goal of the project, on a level with getting the forms right.
 7. Every chapter ends with a proficiency test. Passing it marks the chapter complete with a green check on the course map.
 8. Needs no account and meets WCAG 2.2 AA. Everything except audio works offline.
 
 ### Non-goals (version 1)
 
 - No accounts, no server, no database.
-- No sentence-level audio and no human recordings. Version 1 plays single words, synthesized ahead of time (section 9).
+- No human recordings. Version 1 plays words and sentences synthesized ahead of time (section 9).
 - No free-form translation grading by AI. Translation is self-graded against a model answer.
 - No medieval or church Latin. Classical vocabulary and classical pronunciation only.
 - No mobile apps. The site is responsive and installable as a PWA later.
@@ -555,6 +555,7 @@ interface Settings {
   strictMacrons: boolean;
   theme: 'dark' | 'light' | 'system';
   dailyGoal: number;
+  voice: string;           // id of the chosen voice; the default is the feminine British voice
   showRanks: boolean;
 }
 ```
@@ -684,7 +685,10 @@ compare(given: string, expected: string, opts): 'exact' | 'macron' | 'wrong'
 
 Any Latin word on any page can be played: a headword, a cell in a table, a word in a sentence, an answer in a drill.
 
+- **Click** a word to hear it.
 - **Right-click** a word to open a small menu: **Play this**, Show parse, Look up.
+- **Select a sentence**, or any run of words, and the same menu offers **Play selection**. A sentence from the course is played as one recording, spoken as a sentence. Any other selection is played word by word.
+- **Settings** (in the top navigation) chooses the voice. The default is a clear, feminine British voice.
 - **Touch:** long-press opens the same menu.
 - **Keyboard:** the menu key or Shift+F10 on a focused word opens it. Vocabulary rows and table cells also carry a visible play button, so nobody has to find the menu to hear a word.
 - Holding Shift while right-clicking gives the browser's own menu.
@@ -718,7 +722,7 @@ No general speech engine speaks classical Latin reliably. Left alone they apply 
 1. `tools/audio` asks `morph` for every form of every lexeme and takes `ipa()` of each.
 2. Identical transcriptions are merged. *rēgēs* nominative and *rēgēs* accusative are one clip.
 3. Each transcription is mapped onto the phone set of the chosen British voice (9.4).
-4. The mapped phones go to the speech engine inside an SSML `<phoneme alphabet="ipa">` tag, one word per request.
+4. The mapped phones are given to the speech model directly, as phones, one word or one sentence per request. No closing punctuation is sent: a full stop after the last word makes the model voice an extra syllable.
 5. Each clip is trimmed of silence, loudness-normalized, and encoded as MP3.
 6. The file is named by a hash of the transcription, the voice, and the mapping version, then uploaded.
 
@@ -726,7 +730,7 @@ Because the name is derived from the transcription, **there is no manifest.** Th
 
 ### 9.4 Draft sound mapping
 
-A starting point only. It is tuned by ear in the spike (9.5) and checked against the provider's published phone table for its British voices, since an unsupported symbol can cause the whole request to be rejected.
+The mapping in use is in `packages/audio/src/index.ts`; this table is the reasoning behind it. The generator refuses any sound the model does not know. Where the two differ, the code is right and this table is to be corrected.
 
 | Latin | Target sound | Nearest British phone | As in |
 |---|---|---|---|
@@ -775,22 +779,46 @@ These are rough estimates to be replaced with real counts once the engine exists
 
 - **Hosting:** object storage with a CDN, on its own subdomain, with long cache lifetimes. Not in the repository and not in the Netlify deploy.
 - **Launch subset:** if the full library is not ready, ship the clips for every form that appears in course content (headwords, model tables, vocabulary, sentences) and add the rest later. The file naming makes this invisible to the site.
-- **Cost:** a one-time synthesis charge that should be small at this volume. Check the provider's current pricing before running the full build.
+- **Cost:** none. The model runs on a developer's machine.
+- **Where they live:** on a web server the project already runs, at `audio.tirunculus.com`, as plain files with a one-year cache lifetime. `pnpm audio:publish` copies new clips there. They are not in the repository and not in the Netlify deploy. No paid storage is used.
+- **Bandwidth:** a word is about 9 KB and a sentence about 25 KB, and each is fetched once per browser. A thousand learners a day is on the order of 90 GB a month.
 
-### 9.7 Choosing a provider
+### 9.7 The speech model
 
-Requirements:
+No money is spent on a voice. The clips are made by [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), an open-source speech model under the Apache 2.0 licence, run on a developer's machine by `tools/audio` (`pnpm audio`). Nothing is sent to a speech service, and no key exists to leak.
 
-1. Accepts IPA phoneme input through SSML for British English voices. Amazon Polly and Azure AI Speech both document this.
-2. Offers a British voice that is clear on single isolated words.
-3. **Its terms allow storing the generated audio and serving it publicly.** Confirm this in writing in the provider's terms before generating the library, and record it in `docs/SOURCES.md`.
+What the model had to offer, and does:
 
-The provider is called only from `tools/audio` on a developer machine or in CI. No key ever reaches the browser.
+1. It accepts phones directly, so it is never asked to read Latin spelling.
+2. It has clear British feminine voices.
+3. Its licence allows the generated audio to be stored and served publicly.
 
-### 9.8 Later
+The voices are all voices of this one model. Isabella was chosen as the default by ear on 29 November 2026.
+
+| Group | Voices |
+|---|---|
+| British, feminine | Isabella (the default), Isabella a little slower (0.92 of her pace), Emma, Lily, Alice |
+| British, masculine | George, Daniel, Lewis, Fable |
+| American, feminine | Heart, Bella |
+| American, masculine | Michael, Adam |
+
+The Voices page (`/voices`) lets a learner pick a voice and hear eighteen words and eighteen sentences in it before settling. Settings has the same chooser. American voices are given the same sounds, with an open vowel in place of the British short *o*.
+
+A speech model is not a phone player. Left to itself it breathes in before a word, and some voices add a sound after a final *s*. `tools/audio` cuts both off, and its README records how. Each time the mapping or the cutting changes, `MAPPING_VERSION` rises and every clip is renamed.
+
+The browser's own speech synthesis is not used: it cannot be given exact sounds, and a British device voice reads Latin by English rules.
+
+### 9.8 Sentences
+
+Word clips played in a row do not sound like a sentence: there is no phrasing and no elision. So every sentence in the course is synthesized as one clip, at build time, by sending the whole sentence in one request with each word inside its own phoneme tag. The clip is named by a hash of the sentence's transcription, the voice, and the mapping version, as word clips are.
+
+- A selection that matches a course sentence plays that sentence's clip.
+- Any other selection plays its words one after another, with a short gap. This is a fallback and sounds like one.
+- Elision between words is not attempted in version 1. It is noted on the About page.
+
+### 9.9 Later
 
 - **Human recordings.** A British classicist records the 1,000 headwords. A recorded clip replaces the synthesized one under the same name.
-- **Sentences.** Whole-sentence audio needs phrasing and elision, which word clips played in a row cannot give. It is its own project.
 - **A second voice,** for example an Italian-accented one for learners who prefer rolled *r* and pure vowels.
 
 ---
@@ -810,7 +838,8 @@ The provider is called only from `tools/audio` on a developer machine or in CI. 
 | `/lexicon` | All words, filterable by chapter, part of speech, and class |
 | `/grammar` | Reference grammar, modernized from Bennett, by section number |
 | `/about` | Method, sources, provenance, the independence statement |
-| `/settings` | Macron strictness, theme, daily goal, export and import, reset progress |
+| `/voices` | Choose a voice and try it on sample words and sentences. Linked from the top navigation. |
+| `/settings` | Voice, macron strictness, theme, daily goal, export and import, reset progress. Linked from the top navigation. |
 
 ### 10.2 Visual design
 
@@ -863,8 +892,8 @@ The mockups in `ui/` are the visual reference. Dark by default, with a light the
 | **0. Scaffold** | Workspace, CI, lint, tests, a teaser page with the og:image | Install, tests, and build pass from a clean clone; the teaser passes axe; Netlify deploys the `staging` branch. The teaser goes live at tirunculus.com when Chris approves the merge to `main`. |
 | **1. Nouns** | `morph`: nouns, adjectives; syllables, stress, IPA | All noun and adjective fixtures pass |
 | **2. Verbs** | `morph`: verbs, participles, irregulars; pronouns as stored paradigms; `analyze` | All verb and pronoun fixtures and the round-trip test pass |
-| **2a. Audio spike** | 60 test words through two or three British voices; the sound mapping tuned by ear | Chris has listened to every test word and approved a voice and a mapping |
-| **2b. Audio pipeline** | `tools/audio`; clips on object storage; provider terms confirmed | Every form in Part I plays |
+| **2a. Audio spike** | 60 test words and a few sentences through two or three British voices, feminine first; the sound mapping tuned by ear | Chris has listened to every test word and approved a default voice and a mapping |
+| **2b. Audio pipeline** | `tools/audio`; click to play, the play menu, the voice setting, sentence playback (done for the teaser, 29 November 2026); clips served from `audio.tirunculus.com` | Every form in Part I plays |
 | **3. Content pipeline** | Schemas, validator, compiler; the registry of feature ids and the mapping from slots to them; Part I content (chapters 1–5) | The build enforces the chapter rule and the source rule |
 | **4. Vertical slice** | Chapter page, all five drills, the chapter test, completion with green checks and manual marking, scheduler, tables browser, `<LatinWord>` with the play menu | Part I is fully usable start to finish |
 | **5. Scale-up** | Parts II–X content; lexicon page; reference grammar; full audio library | Fifty chapters pass validation |
@@ -892,7 +921,7 @@ Every production deploy on Netlify costs credits. Branch deploys and Deploy Prev
 | The frequency source turns out unusable | Fallback: rank words by counting lemmas in a public-domain corpus with our own engine |
 | A source's digital text has licence strings attached | Work from page scans; record where every copy came from |
 | Synthesized Latin sounds wrong or unclear | Spike before pipeline (9.5); phoneme input, never raw spelling; a human listens before anything ships; human recordings as the fallback for headwords |
-| The speech provider's terms forbid public redistribution | Confirm before generating (9.7); the pipeline is provider-neutral, so switching is a configuration change |
+| The speech model's licence forbids public redistribution of its output | The model in use is Apache 2.0 (recorded in `docs/SOURCES.md`); the pipeline keeps the model behind one script, so switching is contained |
 | Sequence resembles other grammar-first courses | Expected and unavoidable. The principles, the muster structure, and the sequence log document independent derivation. |
 
 ---
@@ -905,7 +934,7 @@ Every production deploy on Netlify costs credits. Branch deploys and Deploy Prev
 4. **Frequency source.** Confirm Lodge, or commit to the corpus-count fallback.
 5. **Reference grammar scope.** A full modernized Bennett, or only the sections chapters link to?
 6. **Light theme at launch,** or dark only?
-7. **Speech provider and voice.** Chosen by ear in the audio spike. Male or female voice, or both?
+7. **Speech provider and voice.** Decided by ear on 29 November 2026: no paid provider; the open-source Kokoro model, run locally. Isabella is the default voice. Settings also offers Isabella very slightly slowed, Emma, and Lily.
 8. **Long *ē* and *ō*.** Which British vowels stand in for them (9.4)? Decide in the spike.
 9. **Pass mark and length.** 16 of 20 is a proposal. Stricter for musters?
 10. **Where the clips live.** Object storage on the existing DigitalOcean account, or another CDN.

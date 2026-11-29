@@ -9,5 +9,11 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tirunculus/morph": "workspace:*"
+  },
+  "devDependencies": {
+    "@tirunculus/audio": "workspace:*"
   }
 }

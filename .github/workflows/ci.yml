@@ -10,6 +10,9 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      # The recordings are not in the repository; the built site reads them from here.
+      NUXT_PUBLIC_AUDIO_BASE: https://audio.tirunculus.com
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6

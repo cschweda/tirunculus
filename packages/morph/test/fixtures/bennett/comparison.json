@@ -1,0 +1,80 @@
+[
+  {
+    "source": { "id": "bennett", "loc": "§71.2" },
+    "lexeme": { "pos": "adj", "parts": ["altus", "alta", "altum"], "cls": "a12" },
+    "comp": "altior",
+    "sup": "altissimus"
+  },
+  {
+    "source": { "id": "bennett", "loc": "§71.2" },
+    "lexeme": { "pos": "adj", "parts": ["fortis", "forte"], "cls": "a32" },
+    "comp": "fortior",
+    "sup": "fortissimus"
+  },
+  {
+    "source": { "id": "bennett", "loc": "§71.2" },
+    "lexeme": { "pos": "adj", "parts": ["fēlīx", "fēlīcis"], "cls": "a31" },
+    "comp": "fēlīcior",
+    "sup": "fēlīcissimus"
+  },
+  {
+    "source": { "id": "bennett", "loc": "§71.2" },
+    "lexeme": { "pos": "adj", "parts": ["doctus", "docta", "doctum"], "cls": "a12" },
+    "comp": "doctior",
+    "sup": "doctissimus"
+  },
+  {
+    "source": { "id": "bennett", "loc": "§71.3" },
+    "lexeme": { "pos": "adj", "parts": ["asper", "aspera", "asperum"], "cls": "a12" },
+    "comp": "asperior",
+    "sup": "asperrimus"
+  },
+  {
+    "source": { "id": "bennett", "loc": "§71.3" },
+    "lexeme": { "pos": "adj", "parts": ["pulcher", "pulchra", "pulchrum"], "cls": "a12" },
+    "comp": "pulchrior",
+    "sup": "pulcherrimus"
+  },
+  {
+    "source": { "id": "bennett", "loc": "§71.3" },
+    "lexeme": { "pos": "adj", "parts": ["ācer", "ācris", "ācre"], "cls": "a33" },
+    "comp": "ācrior",
+    "sup": "ācerrimus"
+  },
+  {
+    "source": { "id": "bennett", "loc": "§71.3" },
+    "lexeme": { "pos": "adj", "parts": ["celer", "celeris", "celere"], "cls": "a33" },
+    "comp": "celerior",
+    "sup": "celerrimus"
+  },
+  {
+    "source": { "id": "bennett", "loc": "§71.4" },
+    "lexeme": { "pos": "adj", "parts": ["facilis", "facile"], "cls": "a32" },
+    "comp": "facilior",
+    "sup": "facillimus"
+  },
+  {
+    "source": { "id": "bennett", "loc": "§71.4" },
+    "lexeme": { "pos": "adj", "parts": ["difficilis", "difficile"], "cls": "a32" },
+    "comp": "difficilior",
+    "sup": "difficillimus"
+  },
+  {
+    "source": { "id": "bennett", "loc": "§71.4" },
+    "lexeme": { "pos": "adj", "parts": ["similis", "simile"], "cls": "a32" },
+    "comp": "similior",
+    "sup": "simillimus"
+  },
+  {
+    "source": { "id": "bennett", "loc": "§71.4" },
+    "lexeme": { "pos": "adj", "parts": ["dissimilis", "dissimile"], "cls": "a32" },
+    "comp": "dissimilior",
+    "sup": "dissimillimus"
+  },
+  {
+    "source": { "id": "bennett", "loc": "§71.4" },
+    "lexeme": { "pos": "adj", "parts": ["humilis", "humile"], "cls": "a32" },
+    "comp": "humilior",
+    "sup": "humillimus"
+  }
+]

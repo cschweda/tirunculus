@@ -15,7 +15,9 @@
     "format:check": "prettier --check .",
     "typecheck": "pnpm -r typecheck",
     "test": "vitest run",
-    "test:e2e": "pnpm --filter @tirunculus/site test:e2e"
+    "test:e2e": "pnpm --filter @tirunculus/site test:e2e",
+    "audio": "pnpm --dir tools/audio install && pnpm --dir tools/audio generate",
+    "audio:publish": "tools/audio/publish.sh"
   },
   "devDependencies": {
     "@nuxt/eslint-config": "^1.17.0",

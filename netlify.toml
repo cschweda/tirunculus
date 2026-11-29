@@ -8,6 +8,8 @@
 
 [build.environment]
   NODE_VERSION = "24"
+  # The recordings are served from our own server, not from the Netlify deploy.
+  NUXT_PUBLIC_AUDIO_BASE = "https://audio.tirunculus.com"
 
 [[headers]]
   for = "/*"

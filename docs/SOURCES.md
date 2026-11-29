@@ -25,4 +25,4 @@ United States rule of thumb for 2026: published before 1 January 1931.
 
 | Service | Used for | Terms confirmed |
 |---|---|---|
-| Speech provider (to be chosen in the audio spike) | Synthesizing word clips from phonetic transcriptions | **Not yet.** Confirm that generated audio may be stored and served publicly, and record the date and the clause here. |
+| [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) speech model, run locally through `kokoro-js` (ONNX build: `onnx-community/Kokoro-82M-v1.0-ONNX`) | Synthesizing word and sentence clips from phonetic transcriptions | Apache 2.0, for both the model and the ONNX build, as stated on their Hugging Face pages on 29 November 2026. The licence allows the output to be stored and served publicly. The model is not a paid service; nothing is sent anywhere. |

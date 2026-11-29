@@ -1,0 +1,172 @@
+[
+  {
+    "word": "tīrunculus",
+    "syllables": ["tī", "run", "cu", "lus"],
+    "stress": 1,
+    "ipa": "tiːˈrʊŋkʊlʊs"
+  },
+  {
+    "word": "mīlitibus",
+    "syllables": ["mī", "li", "ti", "bus"],
+    "stress": 1,
+    "ipa": "miːˈlɪtɪbʊs"
+  },
+  { "word": "silva", "syllables": ["sil", "va"], "stress": 0, "ipa": "ˈsɪlwa" },
+  { "word": "puella", "syllables": ["pu", "el", "la"], "stress": 1, "ipa": "pʊˈɛlla" },
+  { "word": "agrī", "syllables": ["a", "grī"], "stress": 0, "ipa": "ˈaɡriː", "bennett": "§4.4" },
+  {
+    "word": "patris",
+    "syllables": ["pa", "tris"],
+    "stress": 0,
+    "ipa": "ˈpatrɪs",
+    "bennett": "§4.4"
+  },
+  {
+    "word": "magistrī",
+    "syllables": ["ma", "gis", "trī"],
+    "stress": 1,
+    "ipa": "maˈɡɪstriː",
+    "bennett": "§4.3"
+  },
+  {
+    "word": "dignus",
+    "syllables": ["dig", "nus"],
+    "stress": 0,
+    "ipa": "ˈdɪɡnʊs",
+    "bennett": "§4.3"
+  },
+  {
+    "word": "mōnstrum",
+    "syllables": ["mōn", "strum"],
+    "stress": 0,
+    "ipa": "ˈmoːnstrʊm",
+    "bennett": "§4.3"
+  },
+  {
+    "word": "sistere",
+    "syllables": ["sis", "te", "re"],
+    "stress": 0,
+    "ipa": "ˈsɪstɛrɛ",
+    "bennett": "§4.3"
+  },
+  { "word": "axis", "syllables": ["ax", "is"], "stress": 0, "ipa": "ˈaksɪs", "bennett": "§4.5" },
+  { "word": "tēxī", "syllables": ["tēx", "ī"], "stress": 0, "ipa": "ˈteːksiː", "bennett": "§4.5" },
+  { "word": "volat", "syllables": ["vo", "lat"], "stress": 0, "ipa": "ˈwɔlat", "bennett": "§4.1" },
+  {
+    "word": "volucris",
+    "syllables": ["vo", "lu", "cris"],
+    "stress": 0,
+    "ipa": "ˈwɔlʊkrɪs",
+    "bennett": "§4.4"
+  },
+  { "word": "vitta", "syllables": ["vit", "ta"], "stress": 0, "ipa": "ˈwɪtta", "bennett": "§4.2" },
+  {
+    "word": "amāvī",
+    "syllables": ["a", "mā", "vī"],
+    "stress": 1,
+    "ipa": "aˈmaːwiː",
+    "bennett": "§6.2"
+  },
+  {
+    "word": "amantis",
+    "syllables": ["a", "man", "tis"],
+    "stress": 1,
+    "ipa": "aˈmantɪs",
+    "bennett": "§6.2"
+  },
+  {
+    "word": "miserum",
+    "syllables": ["mi", "se", "rum"],
+    "stress": 0,
+    "ipa": "ˈmɪsɛrʊm",
+    "bennett": "§6.2"
+  },
+  { "word": "mōrem", "syllables": ["mō", "rem"], "stress": 0, "ipa": "ˈmoːrɛm", "bennett": "§6.1" },
+  { "word": "aqua", "syllables": ["a", "qua"], "stress": 0, "ipa": "ˈakʷa" },
+  { "word": "quoque", "syllables": ["quo", "que"], "stress": 0, "ipa": "ˈkʷɔkʷɛ" },
+  { "word": "quīnque", "syllables": ["quīn", "que"], "stress": 0, "ipa": "ˈkʷiːŋkʷɛ" },
+  {
+    "word": "lingua",
+    "syllables": ["lin", "gua"],
+    "stress": 0,
+    "ipa": "ˈlɪŋɡʷa",
+    "bennett": "§3.3"
+  },
+  {
+    "word": "anguis",
+    "syllables": ["an", "guis"],
+    "stress": 0,
+    "ipa": "ˈaŋɡʷɪs",
+    "bennett": "§3.3"
+  },
+  {
+    "word": "suāvis",
+    "syllables": ["suā", "vis"],
+    "stress": 0,
+    "ipa": "ˈswaːwɪs",
+    "bennett": "§3.3"
+  },
+  {
+    "word": "causae",
+    "syllables": ["cau", "sae"],
+    "stress": 0,
+    "ipa": "ˈkau̯sae̯",
+    "bennett": "§5.B.1"
+  },
+  {
+    "word": "foedus",
+    "syllables": ["foe", "dus"],
+    "stress": 0,
+    "ipa": "ˈfoe̯dʊs",
+    "bennett": "§5.B.1"
+  },
+  { "word": "Caesar", "syllables": ["Cae", "sar"], "stress": 0, "ipa": "ˈkae̯sar" },
+  { "word": "thēsaurus", "syllables": ["thē", "sau", "rus"], "stress": 1, "ipa": "tʰeːˈsau̯rʊs" },
+  { "word": "cui", "syllables": ["cui"], "stress": 0, "ipa": "ˈkʊi̯", "bennett": "§3.2" },
+  { "word": "seu", "syllables": ["seu"], "stress": 0, "ipa": "ˈsɛu̯" },
+  { "word": "deus", "syllables": ["de", "us"], "stress": 0, "ipa": "ˈdɛʊs" },
+  { "word": "poēta", "syllables": ["po", "ē", "ta"], "stress": 1, "ipa": "pɔˈeːta" },
+  { "word": "iam", "syllables": ["iam"], "stress": 0, "ipa": "ˈjam" },
+  { "word": "Iuppiter", "syllables": ["Iup", "pi", "ter"], "stress": 0, "ipa": "ˈjʊppɪtɛr" },
+  {
+    "word": "maior",
+    "syllables": ["ma", "ior"],
+    "stress": 0,
+    "ipa": "ˈmajjɔr",
+    "bennett": "§362.5"
+  },
+  { "word": "eius", "syllables": ["e", "ius"], "stress": 0, "ipa": "ˈɛjjʊs", "bennett": "§362.5" },
+  {
+    "word": "maiōrem",
+    "syllables": ["ma", "iō", "rem"],
+    "stress": 1,
+    "ipa": "majˈjoːrɛm",
+    "bennett": "§362.5"
+  },
+  { "word": "rēx", "syllables": ["rēx"], "stress": 0, "ipa": "ˈreːks" },
+  { "word": "urbs", "syllables": ["urbs"], "stress": 0, "ipa": "ˈʊrps", "bennett": "§3.3" },
+  { "word": "virtūs", "syllables": ["vir", "tūs"], "stress": 0, "ipa": "ˈwɪrtuːs" },
+  { "word": "cīvitās", "syllables": ["cī", "vi", "tās"], "stress": 0, "ipa": "ˈkiːwɪtaːs" },
+  { "word": "hominēs", "syllables": ["ho", "mi", "nēs"], "stress": 0, "ipa": "ˈhɔmɪneːs" },
+  {
+    "word": "exercitus",
+    "syllables": ["ex", "er", "ci", "tus"],
+    "stress": 1,
+    "ipa": "ɛkˈsɛrkɪtʊs"
+  },
+  { "word": "pulcher", "syllables": ["pul", "cher"], "stress": 0, "ipa": "ˈpʊlkʰɛr" },
+  {
+    "word": "philosophia",
+    "syllables": ["phi", "lo", "so", "phi", "a"],
+    "stress": 2,
+    "ipa": "pʰɪlɔˈsɔpʰɪa"
+  },
+  { "word": "gladiī", "syllables": ["gla", "di", "ī"], "stress": 0, "ipa": "ˈɡladɪiː" },
+  { "word": "diēī", "syllables": ["di", "ē", "ī"], "stress": 1, "ipa": "dɪˈeːiː" },
+  { "word": "verbōrum", "syllables": ["ver", "bō", "rum"], "stress": 1, "ipa": "wɛrˈboːrʊm" },
+  { "word": "templum", "syllables": ["tem", "plum"], "stress": 0, "ipa": "ˈtɛmplʊm" },
+  { "word": "rēgnum", "syllables": ["rēg", "num"], "stress": 0, "ipa": "ˈreːɡnʊm" },
+  { "word": "sānctus", "syllables": ["sān", "ctus"], "stress": 0, "ipa": "ˈsaːŋktʊs" },
+  { "word": "mihi", "syllables": ["mi", "hi"], "stress": 0, "ipa": "ˈmɪhɪ" },
+  { "word": "trahō", "syllables": ["tra", "hō"], "stress": 0, "ipa": "ˈtrahoː" }
+]

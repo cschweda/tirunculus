@@ -10,3 +10,14 @@ export type SourceId = (typeof SOURCE_IDS)[number]
 export function isSourceId(value: string): value is SourceId {
   return (SOURCE_IDS as readonly string[]).includes(value)
 }
+
+export {
+  TEASER_NOUNS,
+  TEASER_SENTENCES,
+  VOICE_SAMPLE,
+  VOICE_TRIAL_SENTENCES,
+  VOICE_TRIAL_WORDS,
+  audioTexts,
+  type TeaserNoun,
+  type TeaserSentence,
+} from './teaser'
