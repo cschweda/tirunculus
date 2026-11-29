@@ -36,3 +36,14 @@ test('the sharing image is wired up', async ({ page, request }) => {
   await expect(image).toHaveAttribute('content', 'https://tirunculus.com/og-image.png')
   expect((await request.get('/og-image.png')).ok()).toBe(true)
 })
+
+test('the voice samples page is accessible and its clips exist', async ({ page, request }) => {
+  await page.goto('/voices')
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze()
+  expect(results.violations).toEqual([])
+  await expect(page.getByRole('button', { name: 'Play tīrunculus, Emma' })).toBeVisible()
+  expect((await request.get('/voice-spike/bf_emma/tirunculus.mp3')).ok()).toBe(true)
+  expect((await request.get('/voice-spike/bf_lily/veni-vidi-vici.mp3')).ok()).toBe(true)
+})
