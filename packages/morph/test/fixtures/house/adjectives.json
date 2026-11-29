@@ -1,0 +1,110 @@
+[
+  {
+    "id": "liber",
+    "source": { "id": "original", "by": "Claude, for review by Christopher Schweda" },
+    "lexeme": { "pos": "adj", "parts": ["līber", "lībera", "līberum"], "cls": "a12" },
+    "note": "Cells read masculine, feminine, neuter. Declined like Bennett's tener (§64); Bennett names līber in §65.1.",
+    "forms": {
+      "pos": {
+        "sg": {
+          "nom": "līber lībera līberum",
+          "gen": "līberī līberae līberī",
+          "dat": "līberō līberae līberō",
+          "acc": "līberum līberam līberum",
+          "abl": "līberō līberā līberō",
+          "voc": "līber lībera līberum"
+        },
+        "pl": {
+          "nom": "līberī līberae lībera",
+          "gen": "līberōrum līberārum līberōrum",
+          "dat": "līberīs līberīs līberīs",
+          "acc": "līberōs līberās lībera",
+          "abl": "līberīs līberīs līberīs",
+          "voc": "līberī līberae lībera"
+        }
+      }
+    }
+  },
+  {
+    "id": "pulcher",
+    "source": { "id": "original", "by": "Claude, for review by Christopher Schweda" },
+    "lexeme": { "pos": "adj", "parts": ["pulcher", "pulchra", "pulchrum"], "cls": "a12" },
+    "note": "Cells read masculine, feminine, neuter. Declined like Bennett's sacer (§65).",
+    "forms": {
+      "pos": {
+        "sg": {
+          "nom": "pulcher pulchra pulchrum",
+          "gen": "pulchrī pulchrae pulchrī",
+          "dat": "pulchrō pulchrae pulchrō",
+          "acc": "pulchrum pulchram pulchrum",
+          "abl": "pulchrō pulchrā pulchrō",
+          "voc": "pulcher pulchra pulchrum"
+        },
+        "pl": {
+          "nom": "pulchrī pulchrae pulchra",
+          "gen": "pulchrōrum pulchrārum pulchrōrum",
+          "dat": "pulchrīs pulchrīs pulchrīs",
+          "acc": "pulchrōs pulchrās pulchra",
+          "abl": "pulchrīs pulchrīs pulchrīs",
+          "voc": "pulchrī pulchrae pulchra"
+        }
+      },
+      "comp": { "sg": { "nom": "pulchrior pulchrior pulchrius" } },
+      "sup": { "sg": { "nom": "pulcherrimus pulcherrima pulcherrimum" } }
+    }
+  },
+  {
+    "id": "audax",
+    "source": { "id": "original", "by": "Claude, for review by Christopher Schweda" },
+    "lexeme": { "pos": "adj", "parts": ["audāx", "audācis"], "cls": "a31" },
+    "note": "Cells read masculine, feminine, neuter. Declined like Bennett's fēlīx (§70).",
+    "forms": {
+      "pos": {
+        "sg": {
+          "nom": "audāx audāx audāx",
+          "gen": "audācis audācis audācis",
+          "dat": "audācī audācī audācī",
+          "acc": "audācem audācem audāx",
+          "abl": "audācī audācī audācī",
+          "voc": "audāx audāx audāx"
+        },
+        "pl": {
+          "nom": "audācēs audācēs audācia",
+          "gen": "audācium audācium audācium",
+          "dat": "audācibus audācibus audācibus",
+          "acc": "audācēs/audācīs audācēs/audācīs audācia",
+          "abl": "audācibus audācibus audācibus",
+          "voc": "audācēs audācēs audācia"
+        }
+      },
+      "comp": { "sg": { "nom": "audācior audācior audācius" } },
+      "sup": { "sg": { "nom": "audācissimus audācissima audācissimum" } }
+    }
+  },
+  {
+    "id": "fortis-superlative",
+    "source": { "id": "original", "by": "Claude, for review by Christopher Schweda" },
+    "lexeme": { "pos": "adj", "parts": ["fortis", "forte"], "cls": "a32" },
+    "note": "Cells read masculine, feminine, neuter. The positive and comparative of fortis are in the Bennett fixtures (§69). The superlative is declined like Bennett's bonus (§63).",
+    "forms": {
+      "sup": {
+        "sg": {
+          "nom": "fortissimus fortissima fortissimum",
+          "gen": "fortissimī fortissimae fortissimī",
+          "dat": "fortissimō fortissimae fortissimō",
+          "acc": "fortissimum fortissimam fortissimum",
+          "abl": "fortissimō fortissimā fortissimō",
+          "voc": "fortissime fortissima fortissimum"
+        },
+        "pl": {
+          "nom": "fortissimī fortissimae fortissima",
+          "gen": "fortissimōrum fortissimārum fortissimōrum",
+          "dat": "fortissimīs fortissimīs fortissimīs",
+          "acc": "fortissimōs fortissimās fortissima",
+          "abl": "fortissimīs fortissimīs fortissimīs",
+          "voc": "fortissimī fortissimae fortissima"
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,629 @@
+[
+  {
+    "id": "bonus",
+    "source": {
+      "id": "bennett",
+      "loc": "§63"
+    },
+    "lexeme": {
+      "pos": "adj",
+      "parts": ["bonus", "bona", "bonum"],
+      "cls": "a12"
+    },
+    "forms": {
+      "pos": {
+        "sg": {
+          "nom": {
+            "m": ["bonus"],
+            "f": ["bona"],
+            "n": ["bonum"]
+          },
+          "gen": {
+            "m": ["bonī"],
+            "f": ["bonae"],
+            "n": ["bonī"]
+          },
+          "dat": {
+            "m": ["bonō"],
+            "f": ["bonae"],
+            "n": ["bonō"]
+          },
+          "acc": {
+            "m": ["bonum"],
+            "f": ["bonam"],
+            "n": ["bonum"]
+          },
+          "voc": {
+            "m": ["bone"],
+            "f": ["bona"],
+            "n": ["bonum"]
+          },
+          "abl": {
+            "m": ["bonō"],
+            "f": ["bonā"],
+            "n": ["bonō"]
+          }
+        },
+        "pl": {
+          "nom": {
+            "m": ["bonī"],
+            "f": ["bonae"],
+            "n": ["bona"]
+          },
+          "gen": {
+            "m": ["bonōrum"],
+            "f": ["bonārum"],
+            "n": ["bonōrum"]
+          },
+          "dat": {
+            "m": ["bonīs"],
+            "f": ["bonīs"],
+            "n": ["bonīs"]
+          },
+          "acc": {
+            "m": ["bonōs"],
+            "f": ["bonās"],
+            "n": ["bona"]
+          },
+          "voc": {
+            "m": ["bonī"],
+            "f": ["bonae"],
+            "n": ["bona"]
+          },
+          "abl": {
+            "m": ["bonīs"],
+            "f": ["bonīs"],
+            "n": ["bonīs"]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "tener",
+    "source": {
+      "id": "bennett",
+      "loc": "§64"
+    },
+    "lexeme": {
+      "pos": "adj",
+      "parts": ["tener", "tenera", "tenerum"],
+      "cls": "a12"
+    },
+    "forms": {
+      "pos": {
+        "sg": {
+          "nom": {
+            "m": ["tener"],
+            "f": ["tenera"],
+            "n": ["tenerum"]
+          },
+          "gen": {
+            "m": ["tenerī"],
+            "f": ["tenerae"],
+            "n": ["tenerī"]
+          },
+          "dat": {
+            "m": ["tenerō"],
+            "f": ["tenerae"],
+            "n": ["tenerō"]
+          },
+          "acc": {
+            "m": ["tenerum"],
+            "f": ["teneram"],
+            "n": ["tenerum"]
+          },
+          "voc": {
+            "m": ["tener"],
+            "f": ["tenera"],
+            "n": ["tenerum"]
+          },
+          "abl": {
+            "m": ["tenerō"],
+            "f": ["tenerā"],
+            "n": ["tenerō"]
+          }
+        },
+        "pl": {
+          "nom": {
+            "m": ["tenerī"],
+            "f": ["tenerae"],
+            "n": ["tenera"]
+          },
+          "gen": {
+            "m": ["tenerōrum"],
+            "f": ["tenerārum"],
+            "n": ["tenerōrum"]
+          },
+          "dat": {
+            "m": ["tenerīs"],
+            "f": ["tenerīs"],
+            "n": ["tenerīs"]
+          },
+          "acc": {
+            "m": ["tenerōs"],
+            "f": ["tenerās"],
+            "n": ["tenera"]
+          },
+          "voc": {
+            "m": ["tenerī"],
+            "f": ["tenerae"],
+            "n": ["tenera"]
+          },
+          "abl": {
+            "m": ["tenerīs"],
+            "f": ["tenerīs"],
+            "n": ["tenerīs"]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "sacer",
+    "source": {
+      "id": "bennett",
+      "loc": "§65"
+    },
+    "lexeme": {
+      "pos": "adj",
+      "parts": ["sacer", "sacra", "sacrum"],
+      "cls": "a12"
+    },
+    "forms": {
+      "pos": {
+        "sg": {
+          "nom": {
+            "m": ["sacer"],
+            "f": ["sacra"],
+            "n": ["sacrum"]
+          },
+          "gen": {
+            "m": ["sacrī"],
+            "f": ["sacrae"],
+            "n": ["sacrī"]
+          },
+          "dat": {
+            "m": ["sacrō"],
+            "f": ["sacrae"],
+            "n": ["sacrō"]
+          },
+          "acc": {
+            "m": ["sacrum"],
+            "f": ["sacram"],
+            "n": ["sacrum"]
+          },
+          "voc": {
+            "m": ["sacer"],
+            "f": ["sacra"],
+            "n": ["sacrum"]
+          },
+          "abl": {
+            "m": ["sacrō"],
+            "f": ["sacrā"],
+            "n": ["sacrō"]
+          }
+        },
+        "pl": {
+          "nom": {
+            "m": ["sacrī"],
+            "f": ["sacrae"],
+            "n": ["sacra"]
+          },
+          "gen": {
+            "m": ["sacrōrum"],
+            "f": ["sacrārum"],
+            "n": ["sacrōrum"]
+          },
+          "dat": {
+            "m": ["sacrīs"],
+            "f": ["sacrīs"],
+            "n": ["sacrīs"]
+          },
+          "acc": {
+            "m": ["sacrōs"],
+            "f": ["sacrās"],
+            "n": ["sacra"]
+          },
+          "voc": {
+            "m": ["sacrī"],
+            "f": ["sacrae"],
+            "n": ["sacra"]
+          },
+          "abl": {
+            "m": ["sacrīs"],
+            "f": ["sacrīs"],
+            "n": ["sacrīs"]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "acer",
+    "source": {
+      "id": "bennett",
+      "loc": "§68"
+    },
+    "lexeme": {
+      "pos": "adj",
+      "parts": ["ācer", "ācris", "ācre"],
+      "cls": "a33"
+    },
+    "forms": {
+      "pos": {
+        "sg": {
+          "nom": {
+            "m": ["ācer"],
+            "f": ["ācris"],
+            "n": ["ācre"]
+          },
+          "gen": {
+            "m": ["ācris"],
+            "f": ["ācris"],
+            "n": ["ācris"]
+          },
+          "dat": {
+            "m": ["ācrī"],
+            "f": ["ācrī"],
+            "n": ["ācrī"]
+          },
+          "acc": {
+            "m": ["ācrem"],
+            "f": ["ācrem"],
+            "n": ["ācre"]
+          },
+          "voc": {
+            "m": ["ācer"],
+            "f": ["ācris"],
+            "n": ["ācre"]
+          },
+          "abl": {
+            "m": ["ācrī"],
+            "f": ["ācrī"],
+            "n": ["ācrī"]
+          }
+        },
+        "pl": {
+          "nom": {
+            "m": ["ācrēs"],
+            "f": ["ācrēs"],
+            "n": ["ācria"]
+          },
+          "gen": {
+            "m": ["ācrium"],
+            "f": ["ācrium"],
+            "n": ["ācrium"]
+          },
+          "dat": {
+            "m": ["ācribus"],
+            "f": ["ācribus"],
+            "n": ["ācribus"]
+          },
+          "acc": {
+            "m": ["ācrēs", "ācrīs"],
+            "f": ["ācrēs", "ācrīs"],
+            "n": ["ācria"]
+          },
+          "voc": {
+            "m": ["ācrēs"],
+            "f": ["ācrēs"],
+            "n": ["ācria"]
+          },
+          "abl": {
+            "m": ["ācribus"],
+            "f": ["ācribus"],
+            "n": ["ācribus"]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "fortis",
+    "source": {
+      "id": "bennett",
+      "loc": "§69"
+    },
+    "lexeme": {
+      "pos": "adj",
+      "parts": ["fortis", "forte"],
+      "cls": "a32"
+    },
+    "forms": {
+      "pos": {
+        "sg": {
+          "nom": {
+            "m": ["fortis"],
+            "f": ["fortis"],
+            "n": ["forte"]
+          },
+          "gen": {
+            "m": ["fortis"],
+            "f": ["fortis"],
+            "n": ["fortis"]
+          },
+          "dat": {
+            "m": ["fortī"],
+            "f": ["fortī"],
+            "n": ["fortī"]
+          },
+          "acc": {
+            "m": ["fortem"],
+            "f": ["fortem"],
+            "n": ["forte"]
+          },
+          "voc": {
+            "m": ["fortis"],
+            "f": ["fortis"],
+            "n": ["forte"]
+          },
+          "abl": {
+            "m": ["fortī"],
+            "f": ["fortī"],
+            "n": ["fortī"]
+          }
+        },
+        "pl": {
+          "nom": {
+            "m": ["fortēs"],
+            "f": ["fortēs"],
+            "n": ["fortia"]
+          },
+          "gen": {
+            "m": ["fortium"],
+            "f": ["fortium"],
+            "n": ["fortium"]
+          },
+          "dat": {
+            "m": ["fortibus"],
+            "f": ["fortibus"],
+            "n": ["fortibus"]
+          },
+          "acc": {
+            "m": ["fortēs", "fortīs"],
+            "f": ["fortēs", "fortīs"],
+            "n": ["fortia"]
+          },
+          "voc": {
+            "m": ["fortēs"],
+            "f": ["fortēs"],
+            "n": ["fortia"]
+          },
+          "abl": {
+            "m": ["fortibus"],
+            "f": ["fortibus"],
+            "n": ["fortibus"]
+          }
+        }
+      },
+      "comp": {
+        "sg": {
+          "nom": {
+            "m": ["fortior"],
+            "f": ["fortior"],
+            "n": ["fortius"]
+          },
+          "gen": {
+            "m": ["fortiōris"],
+            "f": ["fortiōris"],
+            "n": ["fortiōris"]
+          },
+          "dat": {
+            "m": ["fortiōrī"],
+            "f": ["fortiōrī"],
+            "n": ["fortiōrī"]
+          },
+          "acc": {
+            "m": ["fortiōrem"],
+            "f": ["fortiōrem"],
+            "n": ["fortius"]
+          },
+          "voc": {
+            "m": ["fortior"],
+            "f": ["fortior"],
+            "n": ["fortius"]
+          },
+          "abl": {
+            "m": ["fortiōre"],
+            "f": ["fortiōre"],
+            "n": ["fortiōre"]
+          }
+        },
+        "pl": {
+          "nom": {
+            "m": ["fortiōrēs"],
+            "f": ["fortiōrēs"],
+            "n": ["fortiōra"]
+          },
+          "gen": {
+            "m": ["fortiōrum"],
+            "f": ["fortiōrum"],
+            "n": ["fortiōrum"]
+          },
+          "dat": {
+            "m": ["fortiōribus"],
+            "f": ["fortiōribus"],
+            "n": ["fortiōribus"]
+          },
+          "acc": {
+            "m": ["fortiōrēs", "fortiōrīs"],
+            "f": ["fortiōrēs", "fortiōrīs"],
+            "n": ["fortiōra"]
+          },
+          "voc": {
+            "m": ["fortiōrēs"],
+            "f": ["fortiōrēs"],
+            "n": ["fortiōra"]
+          },
+          "abl": {
+            "m": ["fortiōribus"],
+            "f": ["fortiōribus"],
+            "n": ["fortiōribus"]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "felix",
+    "source": {
+      "id": "bennett",
+      "loc": "§70"
+    },
+    "lexeme": {
+      "pos": "adj",
+      "parts": ["fēlīx", "fēlīcis"],
+      "cls": "a31"
+    },
+    "forms": {
+      "pos": {
+        "sg": {
+          "nom": {
+            "m": ["fēlīx"],
+            "f": ["fēlīx"],
+            "n": ["fēlīx"]
+          },
+          "gen": {
+            "m": ["fēlīcis"],
+            "f": ["fēlīcis"],
+            "n": ["fēlīcis"]
+          },
+          "dat": {
+            "m": ["fēlīcī"],
+            "f": ["fēlīcī"],
+            "n": ["fēlīcī"]
+          },
+          "acc": {
+            "m": ["fēlīcem"],
+            "f": ["fēlīcem"],
+            "n": ["fēlīx"]
+          },
+          "voc": {
+            "m": ["fēlīx"],
+            "f": ["fēlīx"],
+            "n": ["fēlīx"]
+          },
+          "abl": {
+            "m": ["fēlīcī"],
+            "f": ["fēlīcī"],
+            "n": ["fēlīcī"]
+          }
+        },
+        "pl": {
+          "nom": {
+            "m": ["fēlīcēs"],
+            "f": ["fēlīcēs"],
+            "n": ["fēlīcia"]
+          },
+          "gen": {
+            "m": ["fēlīcium"],
+            "f": ["fēlīcium"],
+            "n": ["fēlīcium"]
+          },
+          "dat": {
+            "m": ["fēlīcibus"],
+            "f": ["fēlīcibus"],
+            "n": ["fēlīcibus"]
+          },
+          "acc": {
+            "m": ["fēlīcēs", "fēlīcīs"],
+            "f": ["fēlīcēs", "fēlīcīs"],
+            "n": ["fēlīcia"]
+          },
+          "voc": {
+            "m": ["fēlīcēs"],
+            "f": ["fēlīcēs"],
+            "n": ["fēlīcia"]
+          },
+          "abl": {
+            "m": ["fēlīcibus"],
+            "f": ["fēlīcibus"],
+            "n": ["fēlīcibus"]
+          }
+        }
+      }
+    },
+    "note": "The Gutenberg text prints the masculine and feminine genitive singular as \"fēlīcīs\", against \"fēlīcis\" in the neuter column beside it. Taken as a misprint and recorded as fēlīcis."
+  },
+  {
+    "id": "prudens",
+    "source": {
+      "id": "bennett",
+      "loc": "§70"
+    },
+    "lexeme": {
+      "pos": "adj",
+      "parts": ["prūdēns", "prūdentis"],
+      "cls": "a31"
+    },
+    "forms": {
+      "pos": {
+        "sg": {
+          "nom": {
+            "m": ["prūdēns"],
+            "f": ["prūdēns"],
+            "n": ["prūdēns"]
+          },
+          "gen": {
+            "m": ["prūdentis"],
+            "f": ["prūdentis"],
+            "n": ["prūdentis"]
+          },
+          "dat": {
+            "m": ["prūdentī"],
+            "f": ["prūdentī"],
+            "n": ["prūdentī"]
+          },
+          "acc": {
+            "m": ["prūdentem"],
+            "f": ["prūdentem"],
+            "n": ["prūdēns"]
+          },
+          "voc": {
+            "m": ["prūdēns"],
+            "f": ["prūdēns"],
+            "n": ["prūdēns"]
+          },
+          "abl": {
+            "m": ["prūdentī"],
+            "f": ["prūdentī"],
+            "n": ["prūdentī"]
+          }
+        },
+        "pl": {
+          "nom": {
+            "m": ["prūdentēs"],
+            "f": ["prūdentēs"],
+            "n": ["prūdentia"]
+          },
+          "gen": {
+            "m": ["prūdentium"],
+            "f": ["prūdentium"],
+            "n": ["prūdentium"]
+          },
+          "dat": {
+            "m": ["prūdentibus"],
+            "f": ["prūdentibus"],
+            "n": ["prūdentibus"]
+          },
+          "acc": {
+            "m": ["prūdentēs", "prūdentīs"],
+            "f": ["prūdentēs", "prūdentīs"],
+            "n": ["prūdentia"]
+          },
+          "voc": {
+            "m": ["prūdentēs"],
+            "f": ["prūdentēs"],
+            "n": ["prūdentia"]
+          },
+          "abl": {
+            "m": ["prūdentibus"],
+            "f": ["prūdentibus"],
+            "n": ["prūdentibus"]
+          }
+        }
+      }
+    }
+  }
+]
