@@ -15,8 +15,10 @@ URL="${AUDIO_URL:-https://audio.tirunculus.com}"
 [ -d "$SOURCE" ] || { echo "No recordings in $SOURCE. Run: pnpm audio" >&2; exit 1; }
 
 echo "Copying $(find "$SOURCE" -name '*.mp3' | wc -l | tr -d ' ') recordings to $REMOTE"
-rsync -az --stats -e 'ssh -o StrictHostKeyChecking=accept-new' --include='*/' --include='*.mp3' --exclude='*' "$SOURCE" "$REMOTE" |
-  grep -E 'files transferred|total size' || true
+# ssh checks the server's host key as usual: an unknown or changed key stops the copy.
+# Only the filter may come up empty; a failed copy still fails the script.
+rsync -az --stats --include='*/' --include='*.mp3' --exclude='*' "$SOURCE" "$REMOTE" |
+  { grep -E 'files transferred|total size' || true; }
 
 # Check that one recording from each voice can be fetched by a browser.
 failed=0
