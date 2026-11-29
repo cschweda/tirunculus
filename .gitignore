@@ -49,3 +49,6 @@ Thumbs.db
 
 # The sharing image is copied from brand/ at build time
 apps/site/public/og-image.png
+
+# The voice-spike samples are small and are served with the site
+!apps/site/public/voice-spike/**/*.mp3
