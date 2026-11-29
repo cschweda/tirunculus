@@ -31,10 +31,9 @@ const items = [
 ]
 
 const modelVoices = [
-  { id: 'bf_emma', name: 'Emma' },
-  { id: 'bf_isabella', name: 'Isabella' },
-  { id: 'bf_alice', name: 'Alice' },
-  { id: 'bf_lily', name: 'Lily' },
+  { id: 'emma', name: 'Emma' },
+  { id: 'emma-slow', name: 'Emma, slower' },
+  { id: 'isabella', name: 'Isabella' },
 ]
 
 const slug = (text: string) =>
@@ -161,7 +160,7 @@ function speak(text: string, voiceId: string, spoken: string, label: string) {
         <p class="label">Voice samples</p>
         <h1>Which voice says it right?</h1>
         <p class="lede">
-          Press any button to hear that word or sentence in that voice. The first four columns are
+          Press any button to hear that word or sentence in that voice. The first three columns are
           recordings made ahead of time by a free, open-source speech model that was given the exact
           classical sounds. The last two are the voices built into this device, reading spelling.
         </p>
@@ -188,7 +187,7 @@ function speak(text: string, voiceId: string, spoken: string, label: string) {
       <div class="table-card" role="region" aria-labelledby="voices-caption" tabindex="0">
         <table>
           <caption id="voices-caption">
-            Twenty-one samples · Six voices
+            Twenty-one samples · Five voices
           </caption>
           <thead>
             <tr>
@@ -251,8 +250,9 @@ function speak(text: string, voiceId: string, spoken: string, label: string) {
           <li>No slide into an English "uh" on unstressed vowels.</li>
         </ul>
         <p>
-          The open-model recordings are a first pass. Their sound mapping has not been tuned by ear
-          yet. The device voices differ from one phone or computer to the next, and some devices
+          The open-model recordings are a second pass: a breath before the word and any sound added
+          after a final <i>s</i> are cut off automatically. The sound mapping has not been tuned by
+          ear yet. The device voices differ from one phone or computer to the next, and some devices
           have no British or Italian voice at all.
         </p>
       </section>

@@ -44,6 +44,6 @@ test('the voice samples page is accessible and its clips exist', async ({ page, 
     .analyze()
   expect(results.violations).toEqual([])
   await expect(page.getByRole('button', { name: 'Play tīrunculus, Emma' })).toBeVisible()
-  expect((await request.get('/voice-spike/bf_emma/tirunculus.mp3')).ok()).toBe(true)
-  expect((await request.get('/voice-spike/bf_lily/veni-vidi-vici.mp3')).ok()).toBe(true)
+  expect((await request.get('/voice-spike/emma/tirunculus.mp3')).ok()).toBe(true)
+  expect((await request.get('/voice-spike/isabella/veni-vidi-vici.mp3')).ok()).toBe(true)
 })
